@@ -19,12 +19,15 @@ import net.minecraft.client.renderer.entity.ZombieVillagerRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -41,6 +44,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.List;
+import java.util.Set;
 
 @SuppressWarnings("unused") // created by NeoForge
 @Mod(value = CodexSpellbrew.MOD_ID, dist = Dist.CLIENT)
@@ -104,6 +108,7 @@ public class ClientSetup {
     /** Shows Spellbrew enchants on gear in their tier colour, with plain numbers for the level. */
     private static void colorEnchants(ItemTooltipEvent event) {
         List<Component> lines = event.getToolTip();
+        flavor(event);
         noteState(event);
         for (GearEnchants.Applied applied : GearEnchants.on(event.getItemStack())) {
             String vanilla = Enchantment.getFullname(applied.holder(), applied.level()).getString();
@@ -118,6 +123,23 @@ public class ClientSetup {
                 }
             }
         }
+    }
+
+    /** Flavor text for the items that have no tooltip of their own, right under the name. */
+    private static void flavor(ItemTooltipEvent event) {
+        Item item = event.getItemStack().getItem();
+        if (event.getToolTip().isEmpty() || !BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(CodexSpellbrew.MOD_ID)) {
+            return;
+        }
+        String key = item instanceof ItemNameBlockItem ? "item.codex_spellbrew.seeds.lore" : isPlain(item) ? item.getDescriptionId() + ".lore" : null;
+        if (key != null) {
+            event.getToolTip().add(1, Component.translatable(key).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        }
+    }
+
+    private static boolean isPlain(Item item) {
+        return Set.of(ModItems.ESSENCE_OF_MAGIC.get(), ModItems.DRAGON_SCALE_TRIM.get(), ModItems.ARCANE_ANVIL.get(), ModItems.ARCANE_TABLE.get(),
+                ModItems.ARCANE_CAULDRON.get(), ModItems.LECTERN.get(), ModItems.RUNED_OBSIDIAN.get(), ModItems.RUNE_HEART.get()).contains(item);
     }
 
     /** What Spellthief borrowed for this item, how many glyphs a shield holds and what Ouroboros added. */

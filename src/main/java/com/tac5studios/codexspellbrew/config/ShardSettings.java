@@ -3,6 +3,7 @@ package com.tac5studios.codexspellbrew.config;
 import com.tac5studios.codexspellbrew.Tier;
 import net.minecraft.resources.ResourceLocation;
 
+import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -104,13 +105,17 @@ public final class ShardSettings {
 
     /** Returns false when shards.toml can't be read; the settings already in use are kept. */
     public static boolean load() {
-        TomlFile t = TomlFile.load(Features.dir().resolve("shards.toml"), DEFAULTS);
+        Path file = Features.dir().resolve("shards.toml");
+        TomlFile t = TomlFile.load(file, DEFAULTS);
         boolean readable = t != null;
         if (!readable) {
             if (loaded) {
                 return false;
             }
             t = TomlFile.of(DEFAULTS);
+        } else {
+            t.addMissing(file, DEFAULTS);
+            t.addMissingKeys(file, DEFAULTS);
         }
         loaded = true;
         rollChance = t.getRange("mobs.roll_chance", 10, 30, 0, 100);

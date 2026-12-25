@@ -129,7 +129,7 @@ Generated towers with a Magus, his three blocks, loot and a greenhouse, in five 
 
 ## Warp Pads and lecterns
 
-- **Warp Pad:** stand on one to pick another within 32 blocks. Made from any block with a slab or pressure plate, except wood. Pads can be named.
+- **Warp Pad:** stand on one to pick another of the same player's pads within 32 blocks. Made from any block with a slab or pressure plate, except wood. Pads can be named.
 - **Lecterns:** made from any slab that isn't wood. They show enchant books open, and also hold the Grimoire, the guide and vanilla enchanted books. Villagers don't use them.
 
 ## Celestial Stars

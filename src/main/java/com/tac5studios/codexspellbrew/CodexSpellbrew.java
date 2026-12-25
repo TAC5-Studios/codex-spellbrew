@@ -68,6 +68,7 @@ import com.tac5studios.codexspellbrew.registry.ModStructures;
 import com.tac5studios.codexspellbrew.tower.OldLand;
 import com.tac5studios.codexspellbrew.registry.ModTabs;
 import com.tac5studios.codexspellbrew.registry.ModVillagers;
+import com.tac5studios.codexspellbrew.warp.WarpPads;
 import com.tac5studios.codexspellbrew.wish.Blessings;
 import com.tac5studios.codexspellbrew.wish.Dragonling;
 import com.tac5studios.codexspellbrew.wish.Shoulders;
@@ -136,6 +137,7 @@ public class CodexSpellbrew {
         NeoForge.EVENT_BUS.register(new OldLand());
         NeoForge.EVENT_BUS.addListener(MagusTrades::register);
         NeoForge.EVENT_BUS.register(new Attunement());
+        NeoForge.EVENT_BUS.addListener(WarpPads::onTick);
         NeoForge.EVENT_BUS.register(new StarKeeper());
         NeoForge.EVENT_BUS.register(new Blessings());
         NeoForge.EVENT_BUS.register(new Wings());

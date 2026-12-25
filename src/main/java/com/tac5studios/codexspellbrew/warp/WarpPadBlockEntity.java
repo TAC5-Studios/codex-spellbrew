@@ -22,17 +22,23 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Objects;
+import java.util.UUID;
+
 /** What a warp pad is made of and what it is called. */
 public class WarpPadBlockEntity extends BlockEntity {
     public static final ModelProperty<Block> MATERIAL = new ModelProperty<>();
     private static final String MADE_OF = "material";
     private static final String NAME = "name";
     private static final String ROOM = "room";
+    private static final String OWNER = "owner";
 
     private Block material = Blocks.STONE;
     private String name = "";
     /** Set on a tower's pads, so their names show in each player's own language. */
     private String room = "";
+    /** Who placed it. Null for a tower's pads and for pads placed by machines. */
+    private @Nullable UUID owner;
 
     public WarpPadBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.WARP_PAD.get(), pos, state);
@@ -47,6 +53,20 @@ public class WarpPadBlockEntity extends BlockEntity {
             return Component.literal(name);
         }
         return room.isEmpty() ? WarpPadBlock.name(material) : Component.translatable("room.codex_spellbrew." + room);
+    }
+
+    public void own(UUID by) {
+        owner = by;
+        setChanged();
+    }
+
+    boolean ownedBy(UUID player) {
+        return owner == null || owner.equals(player);
+    }
+
+    /** Pads only know the others of the same player. A tower's pads only know each other. */
+    boolean linkedTo(WarpPadBlockEntity other) {
+        return Objects.equals(owner, other.owner) && room.isEmpty() == other.room.isEmpty();
     }
 
     public void rename(String to) {
@@ -94,6 +114,9 @@ public class WarpPadBlockEntity extends BlockEntity {
         if (!room.isEmpty()) {
             tag.putString(ROOM, room);
         }
+        if (owner != null) {
+            tag.putUUID(OWNER, owner);
+        }
     }
 
     @Override
@@ -104,6 +127,7 @@ public class WarpPadBlockEntity extends BlockEntity {
         material = id == null ? Blocks.STONE : BuiltInRegistries.BLOCK.getOptional(id).orElse(Blocks.STONE);
         name = tag.getString(NAME);
         room = tag.getString(ROOM);
+        owner = tag.hasUUID(OWNER) ? tag.getUUID(OWNER) : null;
         if (level != null && level.isClientSide()) {
             requestModelDataUpdate();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);

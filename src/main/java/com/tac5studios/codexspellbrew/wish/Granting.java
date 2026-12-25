@@ -85,6 +85,7 @@ final class Granting {
         }
         return switch (wish) {
             case ASCENSION, UNBREAKABLE, RENAME -> anyFits(player, wish);
+            case DIVINE_TOME -> !SpellEnchant.ofTier(Tier.GOD).isEmpty();
             case GRIMOIRE_PAGE -> Discoveries.somethingLeft(player);
             case BREWERS_CRATE, ELIXIR, ENDLESS_DRAUGHT, SATCHEL -> Features.customPotions;
             case COFFERS -> Coffers.open();
@@ -241,7 +242,7 @@ final class Granting {
     private static ItemStack maxBook(ServerPlayer player, RandomSource random) {
         List<Holder.Reference<Enchantment>> vanilla = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements()
                 .filter(e -> e.key().location().getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE) && !e.key().location().getPath().endsWith("_curse")).toList();
-        List<SpellEnchant> own = SpellEnchant.all().stream().filter(e -> e.cap() != Tier.GOD).toList();
+        List<SpellEnchant> own = SpellEnchant.all().stream().filter(e -> e.isOn() && e.cap() != Tier.GOD).toList();
         int pick = random.nextInt(vanilla.size() + own.size());
         if (pick < own.size()) {
             return book(own.get(pick), own.get(pick).cap());

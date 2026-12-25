@@ -23,7 +23,8 @@ public final class WishSettings {
             [summoning]
             # Right-clicking a star with all seven in your pockets calls Aurelios. Only in the Overworld, under open sky.
             enabled = true
-            # How long he waits for a wish once he has come to rest, in seconds.
+            # He stays until the caller says farewell. If the caller logs off, dies, goes out of sight or is AFK,
+            # he waits this long for them to come back, in seconds.
             waits = 180
             # How far away players see him and the dark sky, in blocks.
             seen_from = 256

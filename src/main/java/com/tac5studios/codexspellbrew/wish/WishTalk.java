@@ -17,6 +17,7 @@ import java.util.UUID;
 
 /** The talk between Aurelios and whoever called him. The server only trusts what it offered itself. */
 public final class WishTalk {
+    /** No wishes: one was granted, only the farewell is left. */
     private record Offer(int number, List<Wish> wishes) {
     }
 
@@ -48,7 +49,7 @@ public final class WishTalk {
     static void remind(ServerPlayer player) {
         Offer offer = OPEN.get(player.getUUID());
         if (offer != null) {
-            PacketDistributor.sendToPlayer(player, new WishOffer(offer.number, offer.wishes.stream().map(Wish::id).toList()));
+            PacketDistributor.sendToPlayer(player, new WishOffer(offer.number, offer.wishes.isEmpty() ? List.of(WishSpoken.FAREWELL) : offer.wishes.stream().map(Wish::id).toList()));
         }
     }
 
@@ -63,6 +64,7 @@ public final class WishTalk {
     }
 
     public static void hear(ServerPlayer player, WishSpoken spoken) {
+        Summoning.here(player);
         Offer offer = OPEN.get(player.getUUID());
         if (offer == null) {
             return;
@@ -81,9 +83,8 @@ public final class WishTalk {
             PacketDistributor.sendToPlayer(player, new WishAnswer(false, problem));
             return;
         }
-        OPEN.remove(player.getUUID());
+        OPEN.put(player.getUUID(), new Offer(offer.number, List.of()));
         PacketDistributor.sendToPlayer(player, new WishAnswer(true, Component.translatable("wish.codex_spellbrew." + wish.id() + ".granted")));
-        Summoning.done(player);
     }
 
     private WishTalk() {

@@ -50,18 +50,25 @@ public final class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> OATH_MARK = simple("oath_mark");
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> STUN_MARK = simple("stun_mark");
 
-    private static DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> colored(String name, boolean alwaysShown) {
-        return PARTICLES.register(name, () -> new ParticleType<>(alwaysShown) {
-            @Override
-            public @NotNull MapCodec<ColorParticleOption> codec() {
-                return ColorParticleOption.codec(this);
-            }
+    /** A particle that comes in any color. */
+    private static final class Colored extends ParticleType<ColorParticleOption> {
+        private Colored(boolean alwaysShown) {
+            super(alwaysShown);
+        }
 
-            @Override
-            public @NotNull StreamCodec<? super RegistryFriendlyByteBuf, ColorParticleOption> streamCodec() {
-                return ColorParticleOption.streamCodec(this);
-            }
-        });
+        @Override
+        public @NotNull MapCodec<ColorParticleOption> codec() {
+            return ColorParticleOption.codec(this);
+        }
+
+        @Override
+        public @NotNull StreamCodec<? super RegistryFriendlyByteBuf, ColorParticleOption> streamCodec() {
+            return ColorParticleOption.streamCodec(this);
+        }
+    }
+
+    private static DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> colored(String name, boolean alwaysShown) {
+        return PARTICLES.register(name, () -> new Colored(alwaysShown));
     }
 
     private static DeferredHolder<ParticleType<?>, SimpleParticleType> simple(String name) {

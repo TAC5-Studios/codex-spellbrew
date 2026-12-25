@@ -145,7 +145,10 @@ public final class MagusSettings {
         shardStock = t.getInt("essence_shards.stock", 8, 0, 999);
         godStock = t.getInt("divine_tomes.stock", 1, 0, 999);
         TomlFile usual = TomlFile.of(DEFAULTS);
-        for (SpellEnchant god : SpellEnchant.ofTier(Tier.GOD)) {
+        for (SpellEnchant god : SpellEnchant.all()) {
+            if (!god.hasTier(Tier.GOD)) {
+                continue;
+            }
             String path = "divine_tomes." + god.id().getPath();
             GODS.put(god.id().getPath(), t.getInt(path, usual.getInt(path, GOD_PRICE, 0, MOST), 0, MOST));
         }

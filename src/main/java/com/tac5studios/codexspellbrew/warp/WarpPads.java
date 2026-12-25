@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
@@ -24,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** Every warp pad reaches all others around it. */
+/** Every warp pad reaches the others around it that the same player placed. */
 @SuppressWarnings("resource") // levels are the game's to close
 public final class WarpPads {
     private static final int AQUA = 0x6FE8F2;
@@ -42,7 +43,15 @@ public final class WarpPads {
 
     private static final Map<Player, Stand> STANDING = new WeakHashMap<>();
 
-    static void standing(ServerPlayer player, BlockPos pos) {
+    /** A pad is too thin for the game's own stepping check, which looks at the block below it. */
+    public static void onTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.onGround() && !player.isSpectator() && !player.isPassenger()
+                && player.level().getBlockState(player.blockPosition()).getBlock() instanceof WarpPadBlock) {
+            standing(player, player.blockPosition());
+        }
+    }
+
+    private static void standing(ServerPlayer player, BlockPos pos) {
         Stand stand = STANDING.computeIfAbsent(player, p -> new Stand());
         long now = player.level().getGameTime();
         if (!stand.pad.equals(pos) || now - stand.last > 2) {
@@ -61,7 +70,7 @@ public final class WarpPads {
             return;
         }
         List<PadList.Pad> others = new ArrayList<>();
-        for (WarpPadBlockEntity pad : around(level, pos)) {
+        for (WarpPadBlockEntity pad : around(level, here)) {
             others.add(new PadList.Pad(pad.getBlockPos(), pad.name()));
         }
         others.sort(Comparator.comparingInt((PadList.Pad pad) -> -pad.pos().getY()).thenComparingDouble(pad -> pad.pos().distSqr(pos)));
@@ -70,10 +79,12 @@ public final class WarpPads {
     }
 
     private static boolean mayRename(ServerPlayer player, BlockPos pos) {
-        return player.mayBuild() && player.level().mayInteract(player, pos);
+        return player.mayBuild() && player.level().mayInteract(player, pos)
+                && player.level().getBlockEntity(pos) instanceof WarpPadBlockEntity pad && pad.ownedBy(player.getUUID());
     }
 
-    static List<WarpPadBlockEntity> around(ServerLevel level, BlockPos pos) {
+    static List<WarpPadBlockEntity> around(ServerLevel level, WarpPadBlockEntity here) {
+        BlockPos pos = here.getBlockPos();
         int range = TowerSettings.padRange;
         List<WarpPadBlockEntity> out = new ArrayList<>();
         for (int x = SectionPos.blockToSectionCoord(pos.getX() - range); x <= SectionPos.blockToSectionCoord(pos.getX() + range); x++) {
@@ -83,7 +94,8 @@ public final class WarpPads {
                     continue;
                 }
                 for (BlockEntity block : chunk.getBlockEntities().values()) {
-                    if (block instanceof WarpPadBlockEntity pad && !pad.isRemoved() && !pad.getBlockPos().equals(pos) && pad.getBlockPos().closerThan(pos, range + 0.5)) {
+                    if (block instanceof WarpPadBlockEntity pad && !pad.isRemoved() && !pad.getBlockPos().equals(pos) && pad.linkedTo(here)
+                            && pad.getBlockPos().closerThan(pos, range + 0.5)) {
                         out.add(pad);
                     }
                 }
@@ -99,7 +111,8 @@ public final class WarpPads {
     /** What the player picked; none of it is trusted. */
     public static void warp(ServerPlayer player, BlockPos from, BlockPos to) {
         ServerLevel level = player.serverLevel();
-        if (!on(player, from) || !to.closerThan(from, TowerSettings.padRange + 0.5) || !level.isLoaded(to) || !(level.getBlockEntity(to) instanceof WarpPadBlockEntity pad)) {
+        if (!on(player, from) || !to.closerThan(from, TowerSettings.padRange + 0.5) || !level.isLoaded(to) || !(level.getBlockEntity(to) instanceof WarpPadBlockEntity pad)
+                || !(level.getBlockEntity(from) instanceof WarpPadBlockEntity here) || !pad.linkedTo(here)) {
             return;
         }
         Vec3 there = Vec3.atBottomCenterOf(to).add(0, THICKNESS, 0);

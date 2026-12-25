@@ -43,6 +43,7 @@ public class DragonlingEggItem extends Item {
         if (dragon != null) {
             lines.add(dragon.title().withStyle(s -> s.withColor(dragon.color())));
         }
+        lines.add(Component.translatable("item.codex_spellbrew.dragonling_egg.lore").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         lines.add(Component.translatable("item.codex_spellbrew.dragonling_egg.hatch").withStyle(ChatFormatting.GRAY));
     }
 }

@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 /**
- * Aurelios is ready to talk. No wishes means the talk is over.
+ * Aurelios is ready to talk. No wishes means the talk is over, "farewell" alone that the wish is already granted.
  *
  * @param number tells one talk from the next
  */

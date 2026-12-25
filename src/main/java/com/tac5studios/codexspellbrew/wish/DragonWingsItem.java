@@ -76,7 +76,7 @@ public class DragonWingsItem extends BlockItem {
 
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> lines, @NotNull TooltipFlag flag) {
+        lines.add(Component.translatable(getDescriptionId() + ".lore").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         lines.add(Component.translatable("item.codex_spellbrew.dragon_wings.wear").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.codex_spellbrew.dragon_wings.hang").withStyle(ChatFormatting.GRAY));
     }
 }

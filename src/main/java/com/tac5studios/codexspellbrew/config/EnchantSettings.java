@@ -90,6 +90,12 @@ public final class EnchantSettings {
         return all.getOrDefault(path, new double[]{0});
     }
 
+    /** Whether an enchant is switched on in enchants.toml. */
+    public static boolean on(String enchant) {
+        double[] enabled = all.get(enchant + ".enabled");
+        return enabled == null || enabled[0] != 0;
+    }
+
     /** The value for a level; levels past the end of the list use the last one. */
     public static double at(double[] values, int level) {
         return values[Math.max(0, Math.min(values.length, level) - 1)];

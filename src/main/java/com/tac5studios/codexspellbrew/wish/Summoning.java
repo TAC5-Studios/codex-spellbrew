@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
-/** Calling Aurelios: the seven stars rise from the caller's pockets, he takes shape, stays a while and leaves with them. */
+/** Calling Aurelios: the seven stars rise from the caller's pockets, he takes shape, stays until he is told farewell and leaves with them. */
 @SuppressWarnings("resource") // levels are the game's to close
 public final class Summoning {
     /** Ticks after the call at which he starts to take shape and opens his eyes. */
@@ -52,8 +52,16 @@ public final class Summoning {
     /** Ticks since he started to leave, -1 while he stays. */
     private int leaving = -1;
     private boolean asked;
-    /** When he goes. */
+    /** When he goes, once he was told farewell. */
     private int until = Integer.MAX_VALUE;
+    /** Ticks the caller has been gone, or there but doing nothing. */
+    private int alone;
+    /** What the caller last did, to tell whether they did anything since. */
+    private long acted;
+    private float turned;
+    private float looked;
+    private Vec3 stood = Vec3.ZERO;
+    private boolean spoke;
 
     private Summoning(UUID caller, Vec3 at, float yaw) {
         this.caller = caller;
@@ -116,7 +124,8 @@ public final class Summoning {
                 sound(level, ModSounds.AURELIOS_PRESENCE.get(), 14);
             }
             talk(level);
-            if (age >= Math.min(until, RESTS + WishSettings.stays * 20)) {
+            alone = age < RESTS || near(level) ? 0 : alone + 1;
+            if (age >= until || alone >= WishSettings.stays * 20) {
                 leaving = 0;
                 WishTalk.close(caller, level.getServer().getPlayerList().getPlayer(caller));
                 tell(level);
@@ -138,6 +147,33 @@ public final class Summoning {
         }
     }
 
+    /** Whether the caller is around and awake. As long as they are, he only goes when they tell him to. */
+    private boolean near(ServerLevel level) {
+        ServerPlayer player = level.getServer().getPlayerList().getPlayer(caller);
+        return player != null && player.isAlive() && player.level() == level && player.position().distanceTo(at) <= WishSettings.seenFrom && awake(player);
+    }
+
+    /** Whether the player did anything since the last tick: used something, looked around, walked or touched his menu. */
+    private boolean awake(ServerPlayer player) {
+        Vec3 stands = player.position();
+        // Water, minecarts and the like move people who aren't there.
+        boolean walked = player.onGround() && !player.isInWater() && !player.isPassenger() && stands.subtract(stood).horizontalDistanceSqr() > 1.0E-4;
+        boolean awake = spoke || walked || player.getLastActionTime() != acted || player.getYRot() != turned || player.getXRot() != looked;
+        spoke = false;
+        acted = player.getLastActionTime();
+        turned = player.getYRot();
+        looked = player.getXRot();
+        stood = stands;
+        return awake;
+    }
+
+    /** The caller did something in his menu, which the server can't see for itself. */
+    static void here(ServerPlayer player) {
+        if (now != null && now.caller.equals(player.getUUID())) {
+            now.spoke = true;
+        }
+    }
+
     /** Once he rests he speaks to whoever called him, and only to them. */
     private void talk(ServerLevel level) {
         if (age < RESTS || until < Integer.MAX_VALUE || !(level.getServer().getPlayerList().getPlayer(caller) instanceof ServerPlayer player) || player.level() != level) {
@@ -151,7 +187,7 @@ public final class Summoning {
         }
     }
 
-    /** The wish is made or he was sent away: a last moment, then he goes. */
+    /** The caller said farewell: a last moment, then he goes. */
     static void done(ServerPlayer player) {
         if (now != null && now.caller.equals(player.getUUID()) && now.until == Integer.MAX_VALUE) {
             now.until = now.age + LINGERS;

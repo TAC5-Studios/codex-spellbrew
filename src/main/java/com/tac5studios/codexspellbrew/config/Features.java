@@ -167,6 +167,7 @@ public final class Features {
             case "custom_potions" -> customPotions;
             case "warp_pads" -> warpPads;
             case "lecterns" -> lecterns;
+            case "stars" -> WishSettings.stars;
             default -> false;
         };
     }

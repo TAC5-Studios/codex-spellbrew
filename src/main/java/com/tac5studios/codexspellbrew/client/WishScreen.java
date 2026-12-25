@@ -53,18 +53,22 @@ public final class WishScreen extends Screen {
     private static final int SLOT_U = 344;
     private static final int GRID_X = 70;
     private static final int LETTERS_PER_TICK = 2;
+    /** Ticks his last words stay up once they are written; long ones stay longer. */
     private static final int CLOSES_AFTER = 50;
+    private static final int TELLS_EVERY = 3000;
+    private static final double TICKS_PER_LETTER = 1.5;
     private static final int LIGHT = 0xE4ECFF;
     private static final int SOFT = 0x8E9BD0;
     private static final int AQUA = 0x7FEFFF;
     private static final int GOLD = 0xFFD27A;
     private static final int[] COLORS = {0xFF3B4E, 0xFF8A2B, 0xFFC64A, 0xFFE96A, 0xB6F04A, 0x46E07A, 0x4AF0C0, 0x7FF0FF, 0x3FA2FF, 0x5B58F0, 0x9A5CFF, 0xD06CFF, 0xFF7AD0, 0xFFB3C6, 0xFFFFFF, 0x9AA4C0};
     private static final int SWATCH = 14;
+    private static final Component FAREWELL = Component.translatable("talk.codex_spellbrew.leave");
     private static final int[] SLOT_ORDER = {9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 0, 1, 2, 3, 4, 5, 6, 7, 8, 39, 38, 37, 36, 40};
     private static final int GRID = 36;
     private static final List<String> QUESTIONS = List.of("who", "why", "price", "stars");
 
-    private enum Stage { TALK, WISHES, SURE, ITEM, NAME, COLOR, WAITING, DONE }
+    private enum Stage { TALK, WISHES, SURE, ITEM, NAME, COLOR, WAITING, LEAVING, GRANTED, DONE }
 
     private record Said(boolean his, String text) {
     }
@@ -78,6 +82,8 @@ public final class WishScreen extends Screen {
     private final List<Said> log = new ArrayList<>();
     private final List<String> asked = new ArrayList<>();
     private Stage stage = Stage.TALK;
+    /** Where the talk was when the player reached for the farewell. */
+    private Stage before = Stage.TALK;
     private Wish picked;
     private int slot = -1;
     private int color = 2;
@@ -89,12 +95,19 @@ public final class WishScreen extends Screen {
     private int written;
     private int scrolled;
     private int done;
+    /** When the server last heard that somebody is here. */
+    private long told;
 
     private WishScreen(int number, List<Wish> wishes) {
         super(Component.translatable("title.codex_spellbrew.aurelios"));
         this.number = number;
         this.wishes = wishes;
-        he("greeting." + Math.floorMod(number, 3));
+        if (wishes.isEmpty()) {
+            stage = Stage.GRANTED;
+            he("still_here");
+        } else {
+            he("greeting." + Math.floorMod(number, 3));
+        }
     }
 
     // From the server
@@ -123,7 +136,7 @@ public final class WishScreen extends Screen {
         }
         talk.say(true, answer.says().getString());
         if (answer.granted()) {
-            talk.stage = Stage.DONE;
+            talk.stage = Stage.GRANTED;
         } else {
             talk.stage = Stage.WISHES;
         }
@@ -178,12 +191,11 @@ public final class WishScreen extends Screen {
         switch (stage) {
             case TALK -> {
                 for (String question : QUESTIONS) {
-                    if (!asked.contains(question) && out.size() < 3) {
+                    if (!asked.contains(question)) {
                         out.add(question);
                     }
                 }
                 out.add("wish");
-                out.add("farewell");
             }
             case SURE -> {
                 out.add("sure");
@@ -196,6 +208,11 @@ public final class WishScreen extends Screen {
                 out.add("rethink");
             }
             case ITEM -> out.add("rethink");
+            case LEAVING -> {
+                out.add("farewell");
+                out.add("stay");
+            }
+            case GRANTED -> out.add("go_well");
             default -> {
             }
         }
@@ -209,10 +226,14 @@ public final class WishScreen extends Screen {
                 stage = Stage.WISHES;
                 he("choose");
             }
-            case "farewell" -> {
+            case "farewell", "go_well" -> {
                 PacketDistributor.sendToServer(WishSpoken.only(WishSpoken.FAREWELL));
                 stage = Stage.DONE;
-                he("farewell");
+                he(choice);
+            }
+            case "stay" -> {
+                stage = before;
+                he("rethink");
             }
             case "rethink" -> {
                 stage = Stage.WISHES;
@@ -239,6 +260,15 @@ public final class WishScreen extends Screen {
                 he("answer." + choice);
             }
         }
+        rebuildWidgets();
+    }
+
+    /** Sending him away without a wish costs all seven stars, so he asks first. */
+    private void leave() {
+        before = stage;
+        stage = Stage.LEAVING;
+        say(false, I18n.get("talk.codex_spellbrew.say.go_well"));
+        he("no_wish");
         rebuildWidgets();
     }
 
@@ -288,7 +318,7 @@ public final class WishScreen extends Screen {
     public void tick() {
         if (!log.isEmpty() && written < log.getLast().text.length()) {
             written += LETTERS_PER_TICK;
-        } else if (stage == Stage.DONE && ++done > CLOSES_AFTER) {
+        } else if (stage == Stage.DONE && ++done > Math.max(CLOSES_AFTER, log.getLast().text.length() * TICKS_PER_LETTER)) {
             talk = null;
             onClose();
         }
@@ -326,6 +356,7 @@ public final class WishScreen extends Screen {
             default -> {
             }
         }
+        drawFarewell(g, mouseX, mouseY);
         List<String> choices = choices();
         for (int i = 0; i < choices.size(); i++) {
             int y = choiceY(i, choices.size());
@@ -337,7 +368,42 @@ public final class WishScreen extends Screen {
 
     private int choiceY(int i, int of) {
         // Under the pickers they sit at the bottom.
-        return stage == Stage.TALK || stage == Stage.SURE ? top + PART_Y + i * ROW : top + PART_Y + (5 - of + i) * ROW;
+        return stage == Stage.TALK || stage == Stage.SURE || stage == Stage.LEAVING || stage == Stage.GRANTED ? top + PART_Y + i * ROW : top + PART_Y + (5 - of + i) * ROW;
+    }
+
+    /** The button above the panel, there for as long as no wish is made. */
+    private boolean canLeave() {
+        return switch (stage) {
+            case TALK, WISHES, SURE, ITEM, NAME, COLOR -> true;
+            default -> false;
+        };
+    }
+
+    private int farewellWidth() {
+        return font.width(FAREWELL) + 20;
+    }
+
+    private boolean onFarewell(double x, double y) {
+        int right = left + WIDTH - 6;
+        int from = Math.max(0, top - 19);
+        return canLeave() && x >= right - farewellWidth() && x < right && y >= from && y < from + 17;
+    }
+
+    private void drawFarewell(GuiGraphics g, int mouseX, int mouseY) {
+        if (!canLeave()) {
+            return;
+        }
+        boolean over = onFarewell(mouseX, mouseY);
+        int wide = farewellWidth();
+        int x = left + WIDTH - 6 - wide;
+        int y = Math.max(0, top - 19);
+        int v = ROW_V + (over ? 18 : 0);
+        RenderSystem.enableBlend();
+        int half = wide / 2;
+        int rest = wide - half;
+        g.blit(TEXTURE, x, y, 0, v, half, 17, SHEET_WIDTH, SHEET_HEIGHT);
+        g.blit(TEXTURE, x + half, y, ROW_WIDTH - rest, v, rest, 17, SHEET_WIDTH, SHEET_HEIGHT);
+        g.drawString(font, FAREWELL, x + 10, y + 5, over ? 0xFFFFFF : LIGHT, false);
     }
 
     private boolean inRow(double x, double y, int row) {
@@ -471,11 +537,32 @@ public final class WishScreen extends Screen {
 
     // Input
 
+    /** Tells the server now and then that somebody is reading. */
+    private void here() {
+        long time = net.minecraft.Util.getMillis();
+        if (stage != Stage.DONE && time - told > TELLS_EVERY) {
+            told = time;
+            PacketDistributor.sendToServer(WishSpoken.only(WishSpoken.HERE));
+        }
+    }
+
+    @Override
+    public void mouseMoved(double x, double y) {
+        here();
+        super.mouseMoved(x, y);
+    }
+
     @Override
     public boolean mouseClicked(double x, double y, int button) {
+        here();
         // The first click only finishes his sentence.
         if (log.getLast().his && written < log.getLast().text.length()) {
             written = log.getLast().text.length();
+            return true;
+        }
+        if (onFarewell(x, y)) {
+            click();
+            leave();
             return true;
         }
         List<String> choices = choices();
@@ -538,12 +625,14 @@ public final class WishScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        here();
         scrolled = Math.max(0, scrolled + (int) Math.signum(scrollY));
         return true;
     }
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
+        here();
         if (name != null && name.isFocused() && key != GLFW.GLFW_KEY_ESCAPE) {
             if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
                 if (!name.getValue().isBlank()) {

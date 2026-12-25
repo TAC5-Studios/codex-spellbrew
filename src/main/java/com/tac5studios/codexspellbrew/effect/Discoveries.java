@@ -163,7 +163,7 @@ public final class Discoveries {
 
     private static List<String> unknownEnchants(Player player) {
         List<String> known = known(player, ENCHANTS);
-        return SpellEnchant.all().stream().map(enchant -> enchant.id().getPath()).filter(id -> !known.contains(id)).toList();
+        return SpellEnchant.all().stream().filter(SpellEnchant::isOn).map(enchant -> enchant.id().getPath()).filter(id -> !known.contains(id)).toList();
     }
 
     private static List<ArcanePotion> unknownPotions(Player player) {

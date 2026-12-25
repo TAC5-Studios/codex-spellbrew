@@ -2,6 +2,7 @@ package com.tac5studios.codexspellbrew.book;
 
 import com.tac5studios.codexspellbrew.CodexSpellbrew;
 import com.tac5studios.codexspellbrew.Tier;
+import com.tac5studios.codexspellbrew.config.EnchantSettings;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -81,15 +82,20 @@ public record SpellEnchant(ResourceLocation id, Tier start, Tier cap, int maxLev
         return ALL.get(id);
     }
 
-    /** Every enchant that has books of this tier. */
+    /** Every switched-on enchant that has books of this tier. */
     public static List<SpellEnchant> ofTier(Tier tier) {
         List<SpellEnchant> out = new ArrayList<>();
         for (SpellEnchant enchant : ALL.values()) {
-            if (enchant.hasTier(tier)) {
+            if (enchant.isOn() && enchant.hasTier(tier)) {
                 out.add(enchant);
             }
         }
         return out;
+    }
+
+    /** Off means no new books of it turn up anywhere. */
+    public boolean isOn() {
+        return EnchantSettings.on(id.getPath());
     }
 
     public boolean hasTier(Tier tier) {

@@ -17,7 +17,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * What the player says to Aurelios.
  *
- * @param wish  the wish, "farewell" to send him away, "pockets" to look into the Deep Pockets, "wings_off" to take off dragon wings,
+ * @param wish  the wish, "farewell" to send him away, "here" for any touch of his menu, "pockets" to look into the Deep Pockets, "wings_off" to take off dragon wings,
  *              or "pet_down" to set down a dragonling
  * @param slot  the inventory slot of the item it is about, or -1
  * @param text  the name to write
@@ -26,6 +26,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public record WishSpoken(String wish, int slot, String text, int color, int other) implements CustomPacketPayload {
     public static final String FAREWELL = "farewell";
+    public static final String HERE = "here";
     public static final String WINGS_OFF = "wings_off";
     public static final String PET_DOWN = "pet_down";
     public static final String POCKETS = "pockets";

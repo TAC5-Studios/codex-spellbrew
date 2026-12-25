@@ -50,12 +50,13 @@ public class BookItem extends TieredItem {
 
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> lines, @NotNull TooltipFlag flag) {
+        lines.add(Component.translatable(getDescriptionId() + ".lore").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         BookData data = stack.get(ModComponents.BOOK.get());
         SpellEnchant enchant = data == null ? null : SpellEnchant.byId(data.enchant());
         if (enchant == null) {
             return;
         }
-        lines.add(enchant.lore().withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        lines.add(enchant.lore().withStyle(ChatFormatting.GRAY));
         lines.add(Component.empty());
         lines.add(tier() == enchant.cap()
                 ? line("tier", tier().displayName())

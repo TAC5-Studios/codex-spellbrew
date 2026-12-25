@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.tac5studios.codexspellbrew.Tier;
 import com.tac5studios.codexspellbrew.config.PaperSettings;
 import com.tac5studios.codexspellbrew.config.ShardSettings;
+import com.tac5studios.codexspellbrew.config.WishSettings;
 import com.tac5studios.codexspellbrew.effect.Discoveries;
 import com.tac5studios.codexspellbrew.grimoire.MissingPageItem;
 import com.tac5studios.codexspellbrew.grimoire.RecipeItem;
@@ -62,7 +63,8 @@ public final class PaperDrops {
         if (Features.customPotions && random.nextDouble() * 100 < recipeChance) {
             recipe(random, player, out);
         }
-        if (random.nextDouble() * 100 < pageChance) {
+        // The pages tell how to call Aurelios, so they stay away when nobody can.
+        if (WishSettings.stars && WishSettings.summoning && random.nextDouble() * 100 < pageChance) {
             page(random, player, out);
         }
     }

@@ -1,6 +1,5 @@
 package com.tac5studios.codexspellbrew.warp;
 
-import com.tac5studios.codexspellbrew.config.TowerSettings;
 import com.tac5studios.codexspellbrew.registry.ModComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -25,7 +24,8 @@ public class WarpPadItem extends BlockItem {
 
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> lines, @NotNull TooltipFlag flag) {
-        lines.add(Component.translatable("item.codex_spellbrew.warp_pad.use", TowerSettings.padRange).withStyle(ChatFormatting.BLUE));
+        lines.add(Component.translatable(getDescriptionId() + ".lore").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        lines.add(Component.translatable("item.codex_spellbrew.warp_pad.use").withStyle(ChatFormatting.BLUE));
         super.appendHoverText(stack, context, lines, flag);
     }
 }
