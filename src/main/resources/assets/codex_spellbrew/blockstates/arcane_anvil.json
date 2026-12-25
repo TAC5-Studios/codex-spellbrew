@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,awake=true": {
+      "model": "codex_spellbrew:block/arcane_anvil"
+    },
+    "facing=north,awake=false": {
+      "model": "codex_spellbrew:block/arcane_anvil_asleep"
+    },
+    "facing=east,awake=true": {
+      "model": "codex_spellbrew:block/arcane_anvil",
+      "y": 90
+    },
+    "facing=east,awake=false": {
+      "model": "codex_spellbrew:block/arcane_anvil_asleep",
+      "y": 90
+    },
+    "facing=south,awake=true": {
+      "model": "codex_spellbrew:block/arcane_anvil",
+      "y": 180
+    },
+    "facing=south,awake=false": {
+      "model": "codex_spellbrew:block/arcane_anvil_asleep",
+      "y": 180
+    },
+    "facing=west,awake=true": {
+      "model": "codex_spellbrew:block/arcane_anvil",
+      "y": 270
+    },
+    "facing=west,awake=false": {
+      "model": "codex_spellbrew:block/arcane_anvil_asleep",
+      "y": 270
+    }
+  }
+}

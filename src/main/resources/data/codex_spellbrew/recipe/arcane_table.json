@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "arcane_table"
+    }
+  ],
+  "type": "codex_spellbrew:grimoire_crafting",
+  "pattern": [
+    "PEP",
+    "CTC",
+    "PCP"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "E": {
+      "item": "codex_spellbrew:essence_of_magic"
+    },
+    "T": {
+      "item": "minecraft:enchanting_table"
+    },
+    "P": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "result": {
+    "id": "codex_spellbrew:arcane_table",
+    "count": 1
+  }
+}

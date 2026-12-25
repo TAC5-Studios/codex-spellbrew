@@ -1,0 +1,20 @@
+{
+  "parent": "codex_spellbrew:applied",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:enchant_book_god"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.divine"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.divine.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

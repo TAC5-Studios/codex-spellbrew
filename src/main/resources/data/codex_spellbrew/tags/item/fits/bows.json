@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:enchantable/bow",
+    {
+      "id": "#c:tools/bow",
+      "required": false
+    }
+  ]
+}

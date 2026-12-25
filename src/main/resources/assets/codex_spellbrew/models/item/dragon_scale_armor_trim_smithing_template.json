@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "codex_spellbrew:item/dragon_scale_armor_trim_smithing_template"
+  }
+}

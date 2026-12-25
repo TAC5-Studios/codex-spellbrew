@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#codex_spellbrew:has_herb/hushpetal",
+  "features": "codex_spellbrew:herb_hushpetal",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "codex_spellbrew:herb_patch",
+  "config": {
+    "herb": "codex_spellbrew:soulvine",
+    "count": 2,
+    "spread": 3,
+    "drop": 12
+  }
+}

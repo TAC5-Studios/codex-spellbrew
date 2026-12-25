@@ -1,0 +1,617 @@
+{
+  "arcane_anvil.charge": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.charge",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_charge"
+    ]
+  },
+  "arcane_anvil.success.common": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.success",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_success_common"
+    ]
+  },
+  "arcane_anvil.success.rare": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.success",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_success_rare"
+    ]
+  },
+  "arcane_anvil.success.epic": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.success",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_success_epic"
+    ]
+  },
+  "arcane_anvil.success.legendary": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.success",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_success_legendary"
+    ]
+  },
+  "arcane_anvil.success.s_class": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.success",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_success_s_class"
+    ]
+  },
+  "arcane_anvil.success.god": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.success",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_success_god"
+    ]
+  },
+  "arcane_anvil.fail": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.fail",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_fail"
+    ]
+  },
+  "arcane_anvil.destroyed": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_anvil.destroyed",
+    "sounds": [
+      "codex_spellbrew:arcane_anvil_destroyed"
+    ]
+  },
+  "enchant.tempest_edge": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.tempest_edge",
+    "sounds": [
+      {
+        "name": "codex_spellbrew:tempest_edge",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "arcane_table.channel": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_table.channel",
+    "sounds": [
+      "codex_spellbrew:arcane_table_channel"
+    ]
+  },
+  "arcane_table.infuse": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_table.infuse",
+    "sounds": [
+      "codex_spellbrew:arcane_table_infuse"
+    ]
+  },
+  "arcane_table.ascend.rare": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_table.ascend",
+    "sounds": [
+      "codex_spellbrew:arcane_table_ascend_rare"
+    ]
+  },
+  "arcane_table.ascend.epic": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_table.ascend",
+    "sounds": [
+      "codex_spellbrew:arcane_table_ascend_epic"
+    ]
+  },
+  "arcane_table.ascend.legendary": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_table.ascend",
+    "sounds": [
+      "codex_spellbrew:arcane_table_ascend_legendary"
+    ]
+  },
+  "arcane_table.ascend.s_class": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_table.ascend",
+    "sounds": [
+      "codex_spellbrew:arcane_table_ascend_s_class"
+    ]
+  },
+  "arcane_table.fail": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_table.fail",
+    "sounds": [
+      "codex_spellbrew:arcane_table_fail"
+    ]
+  },
+  "arcane_cauldron.brew": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_cauldron.brew",
+    "sounds": [
+      "codex_spellbrew:arcane_cauldron_brew"
+    ]
+  },
+  "arcane_cauldron.done.epic": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_cauldron.done",
+    "sounds": [
+      "codex_spellbrew:arcane_cauldron_done_epic"
+    ]
+  },
+  "arcane_cauldron.done.legendary": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_cauldron.done",
+    "sounds": [
+      "codex_spellbrew:arcane_cauldron_done_legendary"
+    ]
+  },
+  "arcane_cauldron.done.s_class": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_cauldron.done",
+    "sounds": [
+      "codex_spellbrew:arcane_cauldron_done_s_class"
+    ]
+  },
+  "arcane_cauldron.done.god": {
+    "subtitle": "subtitles.codex_spellbrew.arcane_cauldron.done",
+    "sounds": [
+      "codex_spellbrew:arcane_cauldron_done_god"
+    ]
+  },
+  "enchant.runebrand": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.runebrand",
+    "sounds": [
+      "codex_spellbrew:enchant_runebrand"
+    ]
+  },
+  "enchant.runebrand_burst": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.runebrand_burst",
+    "sounds": [
+      "codex_spellbrew:enchant_runebrand_burst"
+    ]
+  },
+  "enchant.brewblade": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.brewblade",
+    "sounds": [
+      "codex_spellbrew:enchant_brewblade"
+    ]
+  },
+  "enchant.spellthief": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.spellthief",
+    "sounds": [
+      "codex_spellbrew:enchant_spellthief"
+    ]
+  },
+  "enchant.hexmark": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.hexmark",
+    "sounds": [
+      "codex_spellbrew:enchant_hexmark"
+    ]
+  },
+  "enchant.anchor_rune": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.anchor_rune",
+    "sounds": [
+      "codex_spellbrew:enchant_anchor_rune"
+    ]
+  },
+  "enchant.anchor_yank": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.anchor_yank",
+    "sounds": [
+      "codex_spellbrew:enchant_anchor_yank"
+    ]
+  },
+  "enchant.guardians_oath": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.guardians_oath",
+    "sounds": [
+      "codex_spellbrew:enchant_guardians_oath"
+    ]
+  },
+  "enchant.essence_surge": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.essence_surge",
+    "sounds": [
+      "codex_spellbrew:enchant_essence_surge"
+    ]
+  },
+  "enchant.wardbreaker": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.wardbreaker",
+    "sounds": [
+      "codex_spellbrew:enchant_wardbreaker"
+    ]
+  },
+  "enchant.counterglyph": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.counterglyph",
+    "sounds": [
+      "codex_spellbrew:enchant_counterglyph"
+    ]
+  },
+  "enchant.counterglyph_full": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.counterglyph_full",
+    "sounds": [
+      "codex_spellbrew:enchant_counterglyph_full"
+    ]
+  },
+  "enchant.counterglyph_spend": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.counterglyph_spend",
+    "sounds": [
+      "codex_spellbrew:enchant_counterglyph_spend"
+    ]
+  },
+  "enchant.quakeheart": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.quakeheart",
+    "sounds": [
+      "codex_spellbrew:enchant_quakeheart"
+    ]
+  },
+  "enchant.ward": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.ward",
+    "sounds": [
+      "codex_spellbrew:enchant_ward"
+    ]
+  },
+  "enchant.echo_volley": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.echo_volley",
+    "sounds": [
+      "codex_spellbrew:enchant_echo_volley"
+    ]
+  },
+  "enchant.echo_shot": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.echo_shot",
+    "sounds": [
+      "codex_spellbrew:enchant_echo_shot"
+    ]
+  },
+  "enchant.runefuse": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.runefuse",
+    "sounds": [
+      "codex_spellbrew:enchant_runefuse"
+    ]
+  },
+  "enchant.runefuse_burst": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.runefuse_burst",
+    "sounds": [
+      "codex_spellbrew:enchant_runefuse_burst"
+    ]
+  },
+  "enchant.wayshot": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.wayshot",
+    "sounds": [
+      "codex_spellbrew:enchant_wayshot"
+    ]
+  },
+  "enchant.essence_draw": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.essence_draw",
+    "sounds": [
+      "codex_spellbrew:enchant_essence_draw"
+    ]
+  },
+  "enchant.essence_shot": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.essence_shot",
+    "sounds": [
+      "codex_spellbrew:enchant_essence_shot"
+    ]
+  },
+  "enchant.alchemists_eye": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.alchemists_eye",
+    "sounds": [
+      "codex_spellbrew:enchant_alchemists_eye"
+    ]
+  },
+  "enchant.transmute": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.transmute",
+    "sounds": [
+      "codex_spellbrew:enchant_transmute"
+    ]
+  },
+  "enchant.rune_mirror": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.rune_mirror",
+    "sounds": [
+      "codex_spellbrew:enchant_rune_mirror"
+    ]
+  },
+  "enchant.spellguard": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.spellguard",
+    "sounds": [
+      "codex_spellbrew:enchant_spellguard"
+    ]
+  },
+  "enchant.aftertaste": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.aftertaste",
+    "sounds": [
+      "codex_spellbrew:enchant_aftertaste"
+    ]
+  },
+  "enchant.rune_step": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.rune_step",
+    "sounds": [
+      "codex_spellbrew:enchant_rune_step"
+    ]
+  },
+  "enchant.wraithstep": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.wraithstep",
+    "sounds": [
+      "codex_spellbrew:enchant_wraithstep"
+    ]
+  },
+  "enchant.essence_tap": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.essence_tap",
+    "sounds": [
+      "codex_spellbrew:enchant_essence_tap"
+    ]
+  },
+  "enchant.verdant_rune": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.verdant_rune",
+    "sounds": [
+      "codex_spellbrew:enchant_verdant_rune"
+    ]
+  },
+  "enchant.archivist": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.archivist",
+    "sounds": [
+      "codex_spellbrew:enchant_archivist"
+    ]
+  },
+  "enchant.deepcall": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.deepcall",
+    "sounds": [
+      "codex_spellbrew:enchant_deepcall"
+    ]
+  },
+  "enchant.ouroboros": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.ouroboros",
+    "sounds": [
+      "codex_spellbrew:enchant_ouroboros"
+    ]
+  },
+  "enchant.bahamut_charge": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.bahamut_charge",
+    "sounds": [
+      "codex_spellbrew:enchant_bahamut_charge"
+    ]
+  },
+  "enchant.bahamut_launch": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.bahamut_launch",
+    "sounds": [
+      "codex_spellbrew:enchant_bahamut_launch"
+    ]
+  },
+  "enchant.bahamut_blast": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.bahamut_blast",
+    "sounds": [
+      "codex_spellbrew:enchant_bahamut_blast"
+    ]
+  },
+  "enchant.leviathan": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.leviathan",
+    "sounds": [
+      "codex_spellbrew:enchant_leviathan"
+    ]
+  },
+  "enchant.tiamat": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.tiamat",
+    "sounds": [
+      "codex_spellbrew:enchant_tiamat"
+    ]
+  },
+  "enchant.fafnir": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.fafnir",
+    "sounds": [
+      "codex_spellbrew:enchant_fafnir"
+    ]
+  },
+  "enchant.fafnir_block": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.fafnir_block",
+    "sounds": [
+      "codex_spellbrew:enchant_fafnir_block"
+    ]
+  },
+  "enchant.quetzalcoatl": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.quetzalcoatl",
+    "sounds": [
+      "codex_spellbrew:enchant_quetzalcoatl"
+    ]
+  },
+  "enchant.nidhoggr": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.nidhoggr",
+    "sounds": [
+      "codex_spellbrew:enchant_nidhoggr"
+    ]
+  },
+  "enchant.nidhoggr_rise": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.nidhoggr_rise",
+    "sounds": [
+      "codex_spellbrew:enchant_nidhoggr_rise"
+    ]
+  },
+  "enchant.jormungandr": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.jormungandr",
+    "sounds": [
+      "codex_spellbrew:enchant_jormungandr"
+    ]
+  },
+  "enchant.apophis": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.apophis",
+    "sounds": [
+      "codex_spellbrew:enchant_apophis"
+    ]
+  },
+  "enchant.vritra": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.vritra",
+    "sounds": [
+      "codex_spellbrew:enchant_vritra"
+    ]
+  },
+  "enchant.vritra_ground": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.vritra_ground",
+    "sounds": [
+      "codex_spellbrew:enchant_vritra_ground"
+    ]
+  },
+  "enchant.tiamat_fire": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.tiamat_fire",
+    "sounds": [
+      "codex_spellbrew:enchant_tiamat_fire"
+    ]
+  },
+  "enchant.tiamat_frost": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.tiamat_frost",
+    "sounds": [
+      "codex_spellbrew:enchant_tiamat_frost"
+    ]
+  },
+  "enchant.tiamat_venom": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.tiamat_venom",
+    "sounds": [
+      "codex_spellbrew:enchant_tiamat_venom"
+    ]
+  },
+  "enchant.tiamat_storm": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.tiamat_storm",
+    "sounds": [
+      "codex_spellbrew:enchant_tiamat_storm"
+    ]
+  },
+  "enchant.tiamat_acid": {
+    "subtitle": "subtitles.codex_spellbrew.enchant.tiamat_acid",
+    "sounds": [
+      "codex_spellbrew:enchant_tiamat_acid"
+    ]
+  },
+  "magus.work": {
+    "subtitle": "subtitles.codex_spellbrew.magus.work",
+    "sounds": [
+      "codex_spellbrew:magus_work"
+    ]
+  },
+  "magus.repel": {
+    "subtitle": "subtitles.codex_spellbrew.magus.repel",
+    "sounds": [
+      "codex_spellbrew:magus_repel"
+    ]
+  },
+  "magus.attune": {
+    "subtitle": "subtitles.codex_spellbrew.magus.attune",
+    "sounds": [
+      "codex_spellbrew:magus_attune"
+    ]
+  },
+  "grimoire.open": {
+    "subtitle": "subtitles.codex_spellbrew.grimoire.open",
+    "sounds": [
+      "codex_spellbrew:grimoire_open"
+    ]
+  },
+  "grimoire.page": {
+    "subtitle": "subtitles.codex_spellbrew.grimoire.page",
+    "sounds": [
+      "codex_spellbrew:grimoire_page"
+    ]
+  },
+  "grimoire.write": {
+    "subtitle": "subtitles.codex_spellbrew.grimoire.write",
+    "sounds": [
+      "codex_spellbrew:grimoire_write"
+    ]
+  },
+  "grimoire.reveal": {
+    "subtitle": "subtitles.codex_spellbrew.grimoire.reveal",
+    "sounds": [
+      "codex_spellbrew:grimoire_reveal"
+    ]
+  },
+  "warp.open": {
+    "subtitle": "subtitles.codex_spellbrew.warp.open",
+    "sounds": [
+      "codex_spellbrew:warp_open"
+    ]
+  },
+  "warp.pick": {
+    "subtitle": "subtitles.codex_spellbrew.warp.pick",
+    "sounds": [
+      "codex_spellbrew:warp_pick"
+    ]
+  },
+  "warp.go": {
+    "subtitle": "subtitles.codex_spellbrew.warp.go",
+    "sounds": [
+      "codex_spellbrew:warp_go"
+    ]
+  },
+  "star.hum": {
+    "subtitle": "subtitles.codex_spellbrew.star.hum",
+    "sounds": [
+      "codex_spellbrew:star_hum"
+    ]
+  },
+  "star.take": {
+    "subtitle": "subtitles.codex_spellbrew.star.take",
+    "sounds": [
+      "codex_spellbrew:star_take"
+    ]
+  },
+  "seeker.beat": {
+    "subtitle": "subtitles.codex_spellbrew.seeker.beat",
+    "sounds": [
+      "codex_spellbrew:seeker_beat"
+    ]
+  },
+  "aurelios.rise": {
+    "subtitle": "subtitles.codex_spellbrew.aurelios.rise",
+    "sounds": [
+      "codex_spellbrew:aurelios_rise"
+    ]
+  },
+  "aurelios.form": {
+    "subtitle": "subtitles.codex_spellbrew.aurelios.form",
+    "sounds": [
+      "codex_spellbrew:aurelios_form"
+    ]
+  },
+  "aurelios.voice": {
+    "subtitle": "subtitles.codex_spellbrew.aurelios.voice",
+    "sounds": [
+      "codex_spellbrew:aurelios_voice"
+    ]
+  },
+  "aurelios.presence": {
+    "subtitle": "subtitles.codex_spellbrew.aurelios.presence",
+    "sounds": [
+      "codex_spellbrew:aurelios_presence"
+    ]
+  },
+  "aurelios.leave": {
+    "subtitle": "subtitles.codex_spellbrew.aurelios.leave",
+    "sounds": [
+      "codex_spellbrew:aurelios_leave"
+    ]
+  },
+  "aurelios.scatter": {
+    "subtitle": "subtitles.codex_spellbrew.aurelios.scatter",
+    "sounds": [
+      "codex_spellbrew:aurelios_scatter"
+    ]
+  },
+  "aurelios.flight": {
+    "subtitle": "subtitles.codex_spellbrew.aurelios.flight",
+    "sounds": [
+      "codex_spellbrew:aurelios_flight"
+    ]
+  },
+  "aurelios.speak": {
+    "subtitle": "subtitles.codex_spellbrew.aurelios.speak",
+    "sounds": [
+      "codex_spellbrew:aurelios_speak"
+    ]
+  },
+  "wish.granted": {
+    "subtitle": "subtitles.codex_spellbrew.wish.granted",
+    "sounds": [
+      "codex_spellbrew:wish_granted"
+    ]
+  },
+  "wings.unfold": {
+    "subtitle": "subtitles.codex_spellbrew.wings.unfold",
+    "sounds": [
+      "codex_spellbrew:wings_unfold"
+    ]
+  },
+  "dragonling.chirp": {
+    "subtitle": "subtitles.codex_spellbrew.dragonling.chirp",
+    "sounds": [
+      "codex_spellbrew:dragonling_chirp"
+    ]
+  },
+  "dragonling.purr": {
+    "subtitle": "subtitles.codex_spellbrew.dragonling.purr",
+    "sounds": [
+      "codex_spellbrew:dragonling_purr"
+    ]
+  },
+  "dragonling.flap": {
+    "subtitle": "subtitles.codex_spellbrew.dragonling.flap",
+    "sounds": [
+      "codex_spellbrew:dragonling_flap"
+    ]
+  },
+  "dragonling.hatch": {
+    "subtitle": "subtitles.codex_spellbrew.dragonling.hatch",
+    "sounds": [
+      "codex_spellbrew:dragonling_hatch"
+    ]
+  }
+}

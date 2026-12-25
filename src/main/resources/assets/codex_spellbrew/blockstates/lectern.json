@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "codex_spellbrew:block/lectern"
+    },
+    "facing=east": {
+      "model": "codex_spellbrew:block/lectern",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "codex_spellbrew:block/lectern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "codex_spellbrew:block/lectern",
+      "y": 270
+    }
+  }
+}

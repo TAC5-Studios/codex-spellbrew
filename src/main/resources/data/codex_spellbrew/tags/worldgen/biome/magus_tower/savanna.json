@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:has_structure/village_savanna",
+    {
+      "id": "#minecraft:is_savanna",
+      "required": false
+    },
+    {
+      "id": "#c:is_savanna",
+      "required": false
+    }
+  ]
+}

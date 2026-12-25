@@ -1,0 +1,19 @@
+{
+  "parent": "codex_spellbrew:grimoire",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:missing_page"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.missing_page"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.missing_page.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "codex_spellbrew:item/glintmoss_seeds"
+  }
+}

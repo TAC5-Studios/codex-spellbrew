@@ -1,0 +1,19 @@
+{
+  "parent": "codex_spellbrew:arcane_blocks",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:ascension_shard_legendary"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.ascended"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.ascended.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

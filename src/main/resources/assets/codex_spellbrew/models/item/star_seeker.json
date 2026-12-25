@@ -1,0 +1,232 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "codex_spellbrew:item/seeker/00"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.0
+      },
+      "model": "codex_spellbrew:item/star_seeker_00"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.0625
+      },
+      "model": "codex_spellbrew:item/star_seeker_01"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.125
+      },
+      "model": "codex_spellbrew:item/star_seeker_02"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.1875
+      },
+      "model": "codex_spellbrew:item/star_seeker_03"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.25
+      },
+      "model": "codex_spellbrew:item/star_seeker_04"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.3125
+      },
+      "model": "codex_spellbrew:item/star_seeker_05"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.375
+      },
+      "model": "codex_spellbrew:item/star_seeker_06"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.4375
+      },
+      "model": "codex_spellbrew:item/star_seeker_07"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.5
+      },
+      "model": "codex_spellbrew:item/star_seeker_08"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.5625
+      },
+      "model": "codex_spellbrew:item/star_seeker_09"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.625
+      },
+      "model": "codex_spellbrew:item/star_seeker_10"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.6875
+      },
+      "model": "codex_spellbrew:item/star_seeker_11"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.75
+      },
+      "model": "codex_spellbrew:item/star_seeker_12"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.8125
+      },
+      "model": "codex_spellbrew:item/star_seeker_13"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.875
+      },
+      "model": "codex_spellbrew:item/star_seeker_14"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 0,
+        "codex_spellbrew:needle": 0.9375
+      },
+      "model": "codex_spellbrew:item/star_seeker_15"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.0
+      },
+      "model": "codex_spellbrew:item/star_seeker_00_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.0625
+      },
+      "model": "codex_spellbrew:item/star_seeker_01_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.125
+      },
+      "model": "codex_spellbrew:item/star_seeker_02_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.1875
+      },
+      "model": "codex_spellbrew:item/star_seeker_03_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.25
+      },
+      "model": "codex_spellbrew:item/star_seeker_04_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.3125
+      },
+      "model": "codex_spellbrew:item/star_seeker_05_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.375
+      },
+      "model": "codex_spellbrew:item/star_seeker_06_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.4375
+      },
+      "model": "codex_spellbrew:item/star_seeker_07_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.5
+      },
+      "model": "codex_spellbrew:item/star_seeker_08_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.5625
+      },
+      "model": "codex_spellbrew:item/star_seeker_09_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.625
+      },
+      "model": "codex_spellbrew:item/star_seeker_10_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.6875
+      },
+      "model": "codex_spellbrew:item/star_seeker_11_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.75
+      },
+      "model": "codex_spellbrew:item/star_seeker_12_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.8125
+      },
+      "model": "codex_spellbrew:item/star_seeker_13_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.875
+      },
+      "model": "codex_spellbrew:item/star_seeker_14_lit"
+    },
+    {
+      "predicate": {
+        "codex_spellbrew:beat": 1,
+        "codex_spellbrew:needle": 0.9375
+      },
+      "model": "codex_spellbrew:item/star_seeker_15_lit"
+    }
+  ]
+}

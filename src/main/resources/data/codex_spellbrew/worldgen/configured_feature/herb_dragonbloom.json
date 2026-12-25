@@ -1,0 +1,9 @@
+{
+  "type": "codex_spellbrew:herb_patch",
+  "config": {
+    "herb": "codex_spellbrew:dragonbloom",
+    "count": 3,
+    "spread": 4,
+    "drop": 6
+  }
+}

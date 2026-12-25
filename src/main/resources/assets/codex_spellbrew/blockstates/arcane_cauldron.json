@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "awake=true": {
+      "model": "codex_spellbrew:block/arcane_cauldron"
+    },
+    "awake=false": {
+      "model": "codex_spellbrew:block/arcane_cauldron_asleep"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "feature": "codex_spellbrew:herb_crownthorn",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 6
+    }
+  ]
+}

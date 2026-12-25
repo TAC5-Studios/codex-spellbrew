@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "rune=0": {
+      "model": "codex_spellbrew:block/runed_obsidian_0"
+    },
+    "rune=1": {
+      "model": "codex_spellbrew:block/runed_obsidian_1"
+    },
+    "rune=2": {
+      "model": "codex_spellbrew:block/runed_obsidian_2"
+    },
+    "rune=3": {
+      "model": "codex_spellbrew:block/runed_obsidian_3"
+    },
+    "rune=4": {
+      "model": "codex_spellbrew:block/runed_obsidian_4"
+    },
+    "rune=5": {
+      "model": "codex_spellbrew:block/runed_obsidian_5"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "codex_spellbrew:block/warp_pad"
+    }
+  }
+}

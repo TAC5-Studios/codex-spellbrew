@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "lecterns"
+    }
+  ],
+  "type": "codex_spellbrew:lectern",
+  "category": "misc"
+}

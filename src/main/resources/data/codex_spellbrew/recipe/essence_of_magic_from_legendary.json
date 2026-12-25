@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "stonecutter"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "codex_spellbrew:essence_shard_legendary"
+  },
+  "result": {
+    "id": "codex_spellbrew:essence_of_magic",
+    "count": 4
+  }
+}

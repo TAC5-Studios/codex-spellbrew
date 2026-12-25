@@ -1,0 +1,71 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:regeneration"
+            }
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:long_regeneration"
+            }
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:strong_regeneration"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "item": "codex_spellbrew:runeleaf"
+    },
+    {
+      "item": "codex_spellbrew:runeleaf"
+    },
+    {
+      "item": "codex_spellbrew:runeleaf"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "tag": "codex_spellbrew:essence_shards"
+    },
+    {
+      "item": "minecraft:experience_bottle"
+    },
+    {
+      "item": "codex_spellbrew:essence_of_magic"
+    }
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_shardcaller",
+    "count": 1
+  }
+}

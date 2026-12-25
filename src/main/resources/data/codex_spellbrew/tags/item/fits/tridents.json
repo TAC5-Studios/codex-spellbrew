@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:enchantable/trident",
+    {
+      "id": "#c:tools/spear",
+      "required": false
+    }
+  ]
+}

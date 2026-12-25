@@ -1,0 +1,27 @@
+{
+  "parent": "codex_spellbrew:root",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:celestial_star_5"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.star"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.star.text"
+    },
+    "hidden": true
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#codex_spellbrew:celestial_stars"
+          }
+        ]
+      }
+    }
+  }
+}

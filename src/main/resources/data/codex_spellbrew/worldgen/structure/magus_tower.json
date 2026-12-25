@@ -1,0 +1,7 @@
+{
+  "type": "codex_spellbrew:magus_tower",
+  "biomes": "#codex_spellbrew:has_magus_tower",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

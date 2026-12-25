@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "parent": "codex_spellbrew:brewed",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:potion_titan"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.every_potion"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.every_potion.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

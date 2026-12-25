@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:enchantable/fishing",
+    {
+      "id": "#c:tools/fishing_rod",
+      "required": false
+    }
+  ]
+}

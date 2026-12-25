@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.codex_spellbrew.spellguard"
+  },
+  "supported_items": "#codex_spellbrew:fits/nothing",
+  "weight": 1,
+  "max_level": 3,
+  "min_cost": {
+    "base": 0,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 0,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 1,
+  "slots": [
+    "chest"
+  ],
+  "exclusive_set": "codex_spellbrew:rune_mirror"
+}

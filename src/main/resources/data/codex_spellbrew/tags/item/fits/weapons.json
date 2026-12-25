@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#codex_spellbrew:fits/melee",
+    "#minecraft:enchantable/bow",
+    "#minecraft:enchantable/crossbow",
+    {
+      "id": "#c:tools/ranged_weapon",
+      "required": false
+    }
+  ]
+}

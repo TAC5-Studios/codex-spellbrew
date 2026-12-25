@@ -1,0 +1,20 @@
+{
+  "parent": "codex_spellbrew:missing_page",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:missing_page"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.whole_again"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.whole_again.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

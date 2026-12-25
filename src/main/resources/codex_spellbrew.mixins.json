@@ -1,0 +1,49 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.tac5studios.codexspellbrew.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnvilMenuMixin",
+    "ArrowInvoker",
+    "ChunkGeneratorMixin",
+    "CraftingMenuMixin",
+    "EntityMixin",
+    "GrindstoneMenuMixin",
+    "ItemStackMixin",
+    "LecternBlockEntityMixin",
+    "LivingFlightMixin",
+    "MeleeAttackGoalMixin",
+    "MerchantContainerMixin",
+    "MerchantResultSlotMixin",
+    "PiglinAiMixin",
+    "PlayerFlightMixin",
+    "PlayerHungerMixin",
+    "PowderSnowBlockMixin",
+    "RangedAttackGoalMixin",
+    "RangedBowAttackGoalMixin",
+    "SculkShriekerMixin",
+    "ServerPlayerMixin",
+    "StonecutterMenuMixin",
+    "StonecutterResultSlotMixin",
+    "VillagerInvoker",
+    "VillagerMixin"
+  ],
+  "client": [
+    "AnvilScreenMixin",
+    "CapeLayerMixin",
+    "ClientLevelDataMixin",
+    "ElytraLayerMixin",
+    "HumanoidModelMixin",
+    "LecternRendererMixin",
+    "LevelRainMixin",
+    "LevelRendererMixin",
+    "LivingEntityRendererMixin",
+    "LocalPlayerMixin",
+    "MerchantScreenMixin",
+    "MinecraftMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

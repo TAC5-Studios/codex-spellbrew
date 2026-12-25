@@ -1,0 +1,21 @@
+{
+  "parent": "codex_spellbrew:star",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:celestial_star_7"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.aurelios"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.aurelios.text"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

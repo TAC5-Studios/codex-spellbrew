@@ -1,0 +1,11 @@
+{
+  "type": "codex_spellbrew:herb_patch",
+  "config": {
+    "herb": "codex_spellbrew:hollowroot",
+    "count": 1,
+    "spread": 0,
+    "drop": 12,
+    "structure": "minecraft:ancient_city",
+    "one_per_structure_chance": 5
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "structures": [
+    {
+      "structure": "codex_spellbrew:magus_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "codex_spellbrew:near_village",
+    "salt": 520146331
+  }
+}

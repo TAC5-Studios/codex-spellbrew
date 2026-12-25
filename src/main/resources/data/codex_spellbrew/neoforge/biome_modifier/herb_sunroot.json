@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#codex_spellbrew:has_herb/sunroot",
+  "features": "codex_spellbrew:herb_sunroot",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "parent": "codex_spellbrew:arcane_blocks",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:arcane_cauldron"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.brewed"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.brewed.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

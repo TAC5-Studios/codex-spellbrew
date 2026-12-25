@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#codex_spellbrew:has_herb/hollowroot",
+  "features": "codex_spellbrew:herb_hollowroot",
+  "step": "vegetal_decoration"
+}

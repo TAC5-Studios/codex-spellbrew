@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:enchantable/mace",
+    {
+      "id": "#c:tools/mace",
+      "required": false
+    }
+  ]
+}

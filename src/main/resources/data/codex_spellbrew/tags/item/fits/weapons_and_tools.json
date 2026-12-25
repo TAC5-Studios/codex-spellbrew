@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#codex_spellbrew:fits/weapons",
+    "#minecraft:enchantable/mining",
+    "#minecraft:enchantable/fishing",
+    {
+      "id": "#c:tools/mining_tool",
+      "required": false
+    }
+  ]
+}

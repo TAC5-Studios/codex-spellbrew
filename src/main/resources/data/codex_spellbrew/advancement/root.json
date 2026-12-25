@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:essence_shard_epic"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.root"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.root.text"
+    },
+    "background": "minecraft:textures/block/crying_obsidian.png",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#codex_spellbrew:essence_shards"
+          }
+        ]
+      }
+    }
+  }
+}

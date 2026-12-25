@@ -1,0 +1,26 @@
+{
+  "parent": "codex_spellbrew:root",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:grimoire"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.grimoire"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.grimoire.text"
+    }
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "codex_spellbrew:grimoire"
+          }
+        ]
+      }
+    }
+  }
+}

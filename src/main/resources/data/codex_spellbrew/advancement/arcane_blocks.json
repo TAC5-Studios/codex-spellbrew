@@ -1,0 +1,46 @@
+{
+  "parent": "codex_spellbrew:grimoire",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:arcane_table"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.arcane_blocks"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.arcane_blocks.text"
+    }
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "codex_spellbrew:arcane_table"
+          }
+        ]
+      }
+    },
+    "has_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "codex_spellbrew:arcane_anvil"
+          }
+        ]
+      }
+    },
+    "has_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "codex_spellbrew:arcane_cauldron"
+          }
+        ]
+      }
+    }
+  }
+}

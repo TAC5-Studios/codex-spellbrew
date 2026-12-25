@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "warp_pads"
+    }
+  ],
+  "type": "codex_spellbrew:warp_pad",
+  "category": "misc"
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "codex_spellbrew:arcane_blocks",
+  "display": {
+    "icon": {
+      "id": "codex_spellbrew:arcane_anvil"
+    },
+    "title": {
+      "translate": "advancement.codex_spellbrew.applied"
+    },
+    "description": {
+      "translate": "advancement.codex_spellbrew.applied.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

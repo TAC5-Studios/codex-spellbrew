@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "warp_pads"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "warp_pad",
+  "pattern": [
+    "TTT",
+    " E ",
+    "BBB"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:light_weighted_pressure_plate"
+    },
+    "E": {
+      "item": "codex_spellbrew:essence_of_magic"
+    },
+    "B": {
+      "item": "minecraft:gold_block"
+    }
+  },
+  "result": {
+    "id": "codex_spellbrew:warp_pad",
+    "count": 2,
+    "components": {
+      "codex_spellbrew:material": "minecraft:gold_block"
+    }
+  }
+}

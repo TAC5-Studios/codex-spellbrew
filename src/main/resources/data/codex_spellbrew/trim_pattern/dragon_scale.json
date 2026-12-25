@@ -1,0 +1,8 @@
+{
+  "asset_id": "codex_spellbrew:dragon_scale",
+  "decal": false,
+  "description": {
+    "translate": "trim_pattern.codex_spellbrew.dragon_scale"
+  },
+  "template_item": "codex_spellbrew:dragon_scale_armor_trim_smithing_template"
+}

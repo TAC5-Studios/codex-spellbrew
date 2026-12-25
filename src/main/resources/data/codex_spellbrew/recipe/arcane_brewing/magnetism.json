@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:awkward"
+        }
+      }
+    },
+    {
+      "item": "codex_spellbrew:ferrobloom"
+    },
+    {
+      "item": "codex_spellbrew:ferrobloom"
+    },
+    {
+      "item": "codex_spellbrew:ferrobloom"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "codex_spellbrew:essence_of_magic"
+    }
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_magnetism",
+    "count": 1
+  }
+}
