@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    "codex_spellbrew:potion_stoneskin",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:strength"
+            }
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:long_strength"
+            }
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:strong_strength"
+            }
+          }
+        }
+      ]
+    },
+    "codex_spellbrew:giantcap",
+    "codex_spellbrew:giantcap",
+    "codex_spellbrew:giantcap",
+    "minecraft:golden_apple",
+    "minecraft:iron_block",
+    "minecraft:blaze_powder",
+    "codex_spellbrew:essence_of_magic"
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_titan",
+    "count": 1
+  }
+}

@@ -1,0 +1,38 @@
+// Shared setup for the generated builds (common5, common6, common9, common11, mc26_x). Each one sets neoVersion,
+// javaVersion, renameFiles and overrideDirs before applying this. The override dirs come first and replace
+// any file with the same path in versions/common, and every rename file is applied in order.
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+
+repositories {
+    mavenCentral()
+}
+
+neoForge {
+    version = neoVersion
+}
+
+def renames = renameFiles.collectMany { file(it).readLines() }
+        .findAll { String l -> l.trim() && !l.startsWith('#') }
+        .collect { String l -> String[] p = l.split(' =>', 2); [p[0].trim(), p[1].trim().replace('\\n', '\n')] as String[] }
+def generated = layout.buildDirectory.dir('generated/java')
+
+def generateSource = tasks.register('generateSource', Sync) {
+    from(overrideDirs + ['../common/src/main/java'])
+    into generated
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    inputs.files renameFiles
+    filter { String line -> renames.inject(line) { String l, String[] r -> l.replaceAll(r[0], r[1]) } }
+}
+
+sourceSets.main.java.srcDirs = [generated]
+compileJava.dependsOn generateSource
+
+tasks.withType(ProcessResources).configureEach {
+    exclude 'META-INF/neoforge.mods.toml'
+}
+
+// JDK 25 warns when Gradle's compiler process loads its native library; this allows it.
+tasks.withType(JavaCompile).configureEach {
+    options.forkOptions.jvmArgs.add('--enable-native-access=ALL-UNNAMED')
+}
+

@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "codex_spellbrew:item/dragonling_egg",
+    "tints": [
+      {
+        "type": "codex_spellbrew:part",
+        "part": 0
+      },
+      {
+        "type": "codex_spellbrew:part",
+        "part": 1
+      },
+      {
+        "type": "codex_spellbrew:part",
+        "part": 2
+      }
+    ]
+  }
+}

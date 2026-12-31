@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    "codex_spellbrew:potion_stoneskin",
+    "codex_spellbrew:agemoss",
+    "codex_spellbrew:agemoss",
+    "codex_spellbrew:agemoss",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "minecraft:netherite_scrap",
+    "minecraft:clock",
+    "codex_spellbrew:essence_of_magic"
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_timeless",
+    "count": 1
+  }
+}

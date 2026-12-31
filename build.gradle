@@ -32,3 +32,6 @@ tasks.withType(ProcessResources).configureEach {
         expand replaceProperties + [project: project]
     }
 }
+
+// the jars for the newer versions are built along with this one
+tasks.named("build") { dependsOn gradle.includedBuild("versions").task(":assemble") }

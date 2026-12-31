@@ -1,0 +1,11 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+// 26.1
+ext.neoVersion = '26.1.2.128'
+ext.javaVersion = 25
+ext.renameFiles = ['../common5/renames.txt', '../common6/renames.txt', '../common9/renames.txt', '../common11/renames.txt', 'renames.txt']
+ext.overrideDirs = ['../e26/src/main/java', '../e11/src/main/java', '../e9/src/main/java', '../e6/src/main/java', '../e5/src/main/java']
+apply from: '../era.gradle'

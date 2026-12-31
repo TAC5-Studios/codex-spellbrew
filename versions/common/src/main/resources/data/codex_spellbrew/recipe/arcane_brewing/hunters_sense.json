@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:night_vision"
+            }
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:long_night_vision"
+            }
+          }
+        }
+      ]
+    },
+    "codex_spellbrew:echomoss",
+    "codex_spellbrew:echomoss",
+    "codex_spellbrew:echomoss",
+    "minecraft:spider_eye",
+    "minecraft:spider_eye",
+    "minecraft:glow_ink_sac",
+    "minecraft:spectral_arrow",
+    "codex_spellbrew:essence_of_magic"
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_hunters_sense",
+    "count": 1
+  }
+}

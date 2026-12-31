@@ -1,0 +1,250 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "codex_spellbrew:beat",
+    "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "codex_spellbrew:needle",
+      "entries": [
+        {
+          "threshold": 0.0,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_00_lit"
+          }
+        },
+        {
+          "threshold": 0.0625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_01_lit"
+          }
+        },
+        {
+          "threshold": 0.125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_02_lit"
+          }
+        },
+        {
+          "threshold": 0.1875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_03_lit"
+          }
+        },
+        {
+          "threshold": 0.25,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_04_lit"
+          }
+        },
+        {
+          "threshold": 0.3125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_05_lit"
+          }
+        },
+        {
+          "threshold": 0.375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_06_lit"
+          }
+        },
+        {
+          "threshold": 0.4375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_07_lit"
+          }
+        },
+        {
+          "threshold": 0.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_08_lit"
+          }
+        },
+        {
+          "threshold": 0.5625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_09_lit"
+          }
+        },
+        {
+          "threshold": 0.625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_10_lit"
+          }
+        },
+        {
+          "threshold": 0.6875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_11_lit"
+          }
+        },
+        {
+          "threshold": 0.75,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_12_lit"
+          }
+        },
+        {
+          "threshold": 0.8125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_13_lit"
+          }
+        },
+        {
+          "threshold": 0.875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_14_lit"
+          }
+        },
+        {
+          "threshold": 0.9375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_15_lit"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "codex_spellbrew:item/star_seeker_00_lit"
+      }
+    },
+    "on_false": {
+      "type": "minecraft:range_dispatch",
+      "property": "codex_spellbrew:needle",
+      "entries": [
+        {
+          "threshold": 0.0,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_00"
+          }
+        },
+        {
+          "threshold": 0.0625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_01"
+          }
+        },
+        {
+          "threshold": 0.125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_02"
+          }
+        },
+        {
+          "threshold": 0.1875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_03"
+          }
+        },
+        {
+          "threshold": 0.25,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_04"
+          }
+        },
+        {
+          "threshold": 0.3125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_05"
+          }
+        },
+        {
+          "threshold": 0.375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_06"
+          }
+        },
+        {
+          "threshold": 0.4375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_07"
+          }
+        },
+        {
+          "threshold": 0.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_08"
+          }
+        },
+        {
+          "threshold": 0.5625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_09"
+          }
+        },
+        {
+          "threshold": 0.625,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_10"
+          }
+        },
+        {
+          "threshold": 0.6875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_11"
+          }
+        },
+        {
+          "threshold": 0.75,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_12"
+          }
+        },
+        {
+          "threshold": 0.8125,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_13"
+          }
+        },
+        {
+          "threshold": 0.875,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_14"
+          }
+        },
+        {
+          "threshold": 0.9375,
+          "model": {
+            "type": "minecraft:model",
+            "model": "codex_spellbrew:item/star_seeker_15"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "codex_spellbrew:item/star_seeker_00"
+      }
+    }
+  }
+}

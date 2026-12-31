@@ -1,0 +1,8 @@
+{
+  "type": "codex_spellbrew:herb_patch",
+  "herb": "codex_spellbrew:crownthorn",
+  "count": 2,
+  "spread": 4,
+  "drop": 20,
+  "structure": "minecraft:bastion_remnant"
+}

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "codex_spellbrew:material",
+    "model": "codex_spellbrew:item/warp_pad"
+  }
+}

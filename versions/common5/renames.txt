@@ -1,0 +1,61 @@
+# 1.21.5 renamed or moved these. The shared code in versions/common (with the files in versions/e5 in place of
+# their common copies) is copied here with each line applied (regex => replacement), then compiled against 1.21.5.
+Era\.load\("Looks"\) => new Looks5()
+# saved data: reading a missing value now needs its default spelled out
+(\w+)\.hasUUID\((\w+)\) \? \1\.getUUID\(\2\) : null => $1.read($2, net.minecraft.core.UUIDUtil.CODEC).orElse(null)
+\.getUUID\((\w+)\) => .read($1, net.minecraft.core.UUIDUtil.CODEC).orElse(net.minecraft.Util.NIL_UUID)
+\.putUUID\((\w+), (.*)\); => .store($1, net.minecraft.core.UUIDUtil.CODEC, $2);
+\.getList\(([\w."]+), Tag\.TAG_\w+\) => .getListOrEmpty($1)
+\.contains\((\w+), Tag\.TAG_\w+\) => .contains($1)
+\.getCompound\(([\w."]+)\) => .getCompoundOrEmpty($1)
+\.getString\(([\w."]+)\) => .getStringOr($1, "")
+\.getInt\(([\w."]+)\) => .getIntOr($1, 0)
+\.getLong\(([\w."]+)\) => .getLongOr($1, 0)
+\.getByte\(([\w."]+)\) => .getByteOr($1, (byte) 0)
+\.getBoolean\(([\w."]+)\) => .getBooleanOr($1, false)
+\.getLongArray\(([\w."]+)\) => .getLongArray($1).orElse(new long[0])
+\.getAsString\(\) => .asString().orElse("")
+ItemStack\.parseOptional\((.*?), (\w+\.getCompoundOrEmpty\(["\w]+\)(?:\.getCompoundOrEmpty\("\w+"\))?)\) => ItemStack.parse($1, $2).orElse(ItemStack.EMPTY)
+getGameRules\(\)\.getBooleanOr\((.*?), false\) => getGameRules().getBoolean($1)
+# tooltips
+appendHoverText\((@NotNull ItemStack \w+, (?:Item\.)?@?\w* ?TooltipContext \w+, )(@NotNull )?List<Component> (\w+), (.*)\) \{ => appendHoverText($1net.minecraft.world.item.component.TooltipDisplay shown, java.util.function.Consumer<Component> out, $4) {\n        List<Component> $3 = new com.tac5studios.codexspellbrew.compat.Lines(out);
+^(\s*)public void appendHoverText\( => $1@SuppressWarnings("deprecation") // still the only way for an item to add its own lines\n$1public void appendHoverText(
+super\.appendHoverText\((\w+), (\w+), (\w+), (\w+)\) => super.appendHoverText($1, $2, shown, out, $4)
+# potion effects
+\bMobEffects\.MOVEMENT_SLOWDOWN\b => MobEffects.SLOWNESS
+\bMobEffects\.MOVEMENT_SPEED\b => MobEffects.SPEED
+\bMobEffects\.DAMAGE_BOOST\b => MobEffects.STRENGTH
+\bMobEffects\.DAMAGE_RESISTANCE\b => MobEffects.RESISTANCE
+\bMobEffects\.DIG_SLOWDOWN\b => MobEffects.MINING_FATIGUE
+\bMobEffects\.DIG_SPEED\b => MobEffects.HASTE
+\bMobEffects\.CONFUSION\b => MobEffects.NAUSEA
+\bMobEffects\.JUMP\b => MobEffects.JUMP_BOOST
+# entities
+entityData\.set\(DRAGON, dragon == null \? 0 : dragon\.ordinal\(\)\); => $0\n        com.tac5studios.codexspellbrew.compat.OldNames.mend(this);
+\.moveTo\( => .snapTo(
+Navigation\(\)\.snapTo\( => Navigation().moveTo(
+net\.neoforged\.neoforge\.client\.model\.data\. => net.neoforged.neoforge.model.data.
+\bDataComponentInput\b => net.minecraft.core.component.DataComponentGetter
+net\.minecraft\.world\.entity\.projectile\.ThrownPotion => net.minecraft.world.entity.projectile.ThrownSplashPotion
+\bThrownPotion\b => ThrownSplashPotion
+net\.minecraft\.core\.component\.DataComponentPredicate => net.minecraft.core.component.DataComponentExactPredicate
+\bDataComponentPredicate\b => DataComponentExactPredicate
+import (.*)\.AnvilRepairEvent; => import $1.AnvilCraftEvent;
+\bAnvilRepairEvent\b => AnvilCraftEvent.Post
+event\.setBreakChance\(0\); => // see AnvilBreakMixin
+net\.minecraft\.world\.item\.component\.Unbreakable; => net.minecraft.util.Unit;
+new Unbreakable\(true\) => Unit.INSTANCE
+\bBushBlock\b => VegetationBlock
+\.expect\(DataComponents\.HIDE_ADDITIONAL_TOOLTIP, Unit\.INSTANCE\) =>
+"magus", site -> => net.minecraft.network.chat.Component.translatable("entity.minecraft.villager.codex_spellbrew.magus"), site ->
+\bVillagerType folk\b => net.minecraft.resources.ResourceKey<VillagerType> folk
+event\.setCost\(0\) => event.setXpCost(0)
+event\.isCanceled\(\) \|\| !event\.getBlocked\(\) => !event.getBlocked()
+SoundEvents\.SHIELD_BLOCK\b => SoundEvents.SHIELD_BLOCK.value()
+super\.onRemove\(.*\); =>
+inventoryTick\((.*), @NotNull Level level, (.*), int slot, boolean selected\) => inventoryTick($1, net.minecraft.server.level.@NotNull ServerLevel level, $2, net.minecraft.world.entity.EquipmentSlot slot)
+method = "createResult", constant => method = "createResultInternal", constant
+LecternBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II\)V => LecternBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/world/phys/Vec3;)V
+event\.getType\(\) == ModVillagers\.MAGUS\.get\(\) => event.getType() == ModVillagers.MAGUS.getKey()
+TRADES\.get\(ModVillagers\.MAGUS\.get\(\)\) => TRADES.get(ModVillagers.MAGUS.getKey())
+SightLines\.view\(event\) => event.getModelViewMatrix()

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:awkward"
+        }
+      }
+    },
+    "codex_spellbrew:hearthclover",
+    "codex_spellbrew:hearthclover",
+    "codex_spellbrew:hearthclover",
+    "minecraft:golden_carrot",
+    "minecraft:golden_carrot",
+    "minecraft:bone",
+    "minecraft:name_tag",
+    "codex_spellbrew:essence_of_magic"
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_kinship",
+    "count": 1
+  }
+}

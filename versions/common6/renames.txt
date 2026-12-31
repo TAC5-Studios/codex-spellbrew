@@ -1,0 +1,19 @@
+# 1.21.6 renamed or moved these. Applied after the 1.21.5 renames, then compiled against 1.21.8.
+\.serverLevel\(\) => .level()
+\b(p|player)\.server\b => $1.level().getServer()
+# saved data goes through ValueOutput and ValueInput
+AdditionalSaveData\(@NotNull CompoundTag tag\) \{ => AdditionalSaveData(@NotNull net.minecraft.world.level.storage.VALUE tag) {
+(addAdditionalSaveData.*)storage\.VALUE => $1storage.ValueOutput
+(readAdditionalSaveData.*)storage\.VALUE => $1storage.ValueInput
+\.serialize\(Codec\.BOOL\) => .serialize(Codec.BOOL.fieldOf("value"))
+# what may go inside a container item: 1.21.6 and 1.21.7 only have the old call
+^(\s*)private static ItemStack hoard\( => $1@SuppressWarnings("deprecation")\n$1private static ItemStack hoard(
+^(\s*)public boolean canFitInsideContainerItems\(\) => $1@SuppressWarnings("deprecation") // NeoForge asks for this one too, for mods that still call it\n$1public boolean canFitInsideContainerItems()
+# client
+\.setTextColor(\w*)\((\w+)\) => .setTextColor$1(0xFF000000 | $2)
+RenderLevelStageEvent event\) => RenderLevelStageEvent.AfterLevel event)
+event\.getStage\(\) != RenderLevelStageEvent\.Stage\.AFTER_LEVEL \|\|  => 
+TextureStateShard\((.*?), TriState\.FALSE, false\) => TextureStateShard($1, false)
+public @NotNull RenderType getRenderType\(@NotNull BlockState => public net.minecraft.client.renderer.chunk.@NotNull ChunkSectionLayer getRenderType(@NotNull BlockState
+# loot
+player\.level\(\)\.getServer\(\)\.reloadableRegistries\(\)\.getKeys\(Registries\.LOOT_TABLE\) => player.level().getServer().reloadableRegistries().lookup().lookupOrThrow(Registries.LOOT_TABLE).listElementIds().map(net.minecraft.resources.ResourceKey::location).toList()

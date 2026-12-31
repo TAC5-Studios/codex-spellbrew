@@ -1,0 +1,38 @@
+# 1.21.9 renamed or moved these. Applied after the 1.21.6 renames, then compiled against 1.21.10.
+getGameProfile\(\)\.getName\(\) => getGameProfile().name()
+\bFMLEnvironment\.dist\b => FMLEnvironment.getDist()
+\.noCollission\(\) => .noCollision()
+\bBlocks\.CHAIN\b => Blocks.IRON_CHAIN
+\.getSharedSpawnPos\(\) => .getRespawnData().pos()
+getChunkSource\(\)\.broadcast\( => getChunkSource().sendToTrackingPlayers(
+0xFFD27A\),$ => 0xFFD27A), net.minecraft.util.random.WeightedList.of(),
+new TicketType\(PATIENCE, false, TicketType\.TicketUse\.LOADING_AND_SIMULATION\) => new TicketType(PATIENCE, TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION)
+# the 1.21.8 call for what may go inside a container item
+\s*@SuppressWarnings\("deprecation"\)\n(\s*)private static ItemStack hoard\( => $1private static ItemStack hoard(
+\bs\.getItem\(\)\.canFitInsideContainerItems\(\) => s.canFitInsideContainerItems()
+# client
+\bPlayerRenderState\b => AvatarRenderState
+^import net\.minecraft\.client\.renderer\.entity\.player\.PlayerRenderer; => import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+^import net\.minecraft\.client\.resources\.PlayerSkin; => import net.minecraft.world.entity.player.PlayerModelType;
+\bPlayerSkin\.Model\b => PlayerModelType
+event\.getSkin\(skin\) instanceof PlayerRenderer player => event.getPlayerRenderer(skin) instanceof AvatarRenderer<?> player
+book\.setupAnim\((.*)\); => book.setupAnim(new BookModel.State($1));
+\.buffer\(buffers, RenderType::entitySolid\) => .buffer(net.minecraft.client.Minecraft.getInstance().getAtlasManager(), buffers, RenderType::entitySolid)
+head\.copyFrom\(getParentModel\(\)\.getHead\(\)\) => head.loadPose(getParentModel().getHead().storePose())
+\(type, level, x, y, z, dx, dy, dz\) -> => (type, level, x, y, z, dx, dy, dz, random) ->
+public void onPress\(\) \{ => public void onPress(net.minecraft.client.input.@NotNull InputWithModifiers input) {
+hasClickedOutside\((.*), int top, int button\) => hasClickedOutside($1, int top)
+hasClickedOutside\(mouseX, mouseY, left, top, button\) => hasClickedOutside(mouseX, mouseY, left, top)
+name\.setFormatter\( => name.addFormatter(
+event\.getCamera\(\)\.getPosition\(\) => event.getLevelRenderState().cameraRenderState.pos
+renderLineBox\(pose, lines => renderLineBox(pose.last(), lines
+new ParticleRenderType\("SPELLBREW_GLOW", Pipes\.GLOW\) => new ParticleRenderType("SPELLBREW_GLOW")
+public float get\((.*)LivingEntity holder, int seed\) => public float get($1net.minecraft.world.entity.ItemOwner holder, int seed)
+SeekerNeedle\.needle\(holder\) => SeekerNeedle.needle(holder == null ? null : holder.asLivingEntity())
+public void update\((.*)LivingEntity holder, int seed\) => public void update($1net.minecraft.world.entity.ItemOwner holder, int seed)
+modBus\.addListener\(Pipes::register\); => modBus.addListener(Pipes::register);\n        NeoForge.EVENT_BUS.addListener(Shapes::onTick);\n        NeoForge.EVENT_BUS.addListener(Shapes::onRender);
+# these were marked for removal
+^import net\.neoforged\.neoforge\.items\.ItemHandlerHelper;$ => import com.tac5studios.codexspellbrew.compat.Gifts;
+\bItemHandlerHelper\. => Gifts.
+\bBLOCKS\.registerBlock\( => com.tac5studios.codexspellbrew.compat.Registering.block(BLOCKS, 
+\bITEMS\.registerSimpleBlockItem\( => com.tac5studios.codexspellbrew.compat.Registering.blockItem(ITEMS, 

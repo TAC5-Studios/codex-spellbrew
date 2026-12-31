@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    "codex_spellbrew:potion_calm",
+    "codex_spellbrew:potion_hunters_sense",
+    "codex_spellbrew:crownthorn",
+    "codex_spellbrew:crownthorn",
+    "codex_spellbrew:crownthorn",
+    "minecraft:wither_skeleton_skull",
+    "minecraft:goat_horn",
+    "codex_spellbrew:divine_shard",
+    "codex_spellbrew:essence_of_magic"
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_dominion",
+    "count": 1
+  }
+}

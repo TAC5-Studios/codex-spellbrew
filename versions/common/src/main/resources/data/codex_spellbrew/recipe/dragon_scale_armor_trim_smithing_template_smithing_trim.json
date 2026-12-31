@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_trim",
+  "addition": "#minecraft:trim_materials",
+  "base": "#minecraft:trimmable_armor",
+  "template": "codex_spellbrew:dragon_scale_armor_trim_smithing_template",
+  "pattern": "codex_spellbrew:dragon_scale"
+}

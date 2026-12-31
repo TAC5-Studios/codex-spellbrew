@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    "codex_spellbrew:potion_undying",
+    "codex_spellbrew:potion_dragonheart",
+    "codex_spellbrew:elderbloom",
+    "codex_spellbrew:elderbloom",
+    "codex_spellbrew:elderbloom",
+    "minecraft:nether_star",
+    "minecraft:dragon_breath",
+    "codex_spellbrew:divine_shard",
+    "codex_spellbrew:essence_of_magic"
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_wyrmblood",
+    "count": 1
+  }
+}

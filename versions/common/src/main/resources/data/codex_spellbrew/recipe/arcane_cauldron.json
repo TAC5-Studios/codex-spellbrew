@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "arcane_cauldron"
+    }
+  ],
+  "type": "codex_spellbrew:grimoire_crafting",
+  "pattern": [
+    "PCP",
+    "CNC",
+    "PKP"
+  ],
+  "key": {
+    "C": "minecraft:crying_obsidian",
+    "N": "minecraft:nether_star",
+    "K": "minecraft:cauldron",
+    "P": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "codex_spellbrew:arcane_cauldron",
+    "count": 1
+  }
+}

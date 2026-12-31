@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:diamond",
+    "C": "codex_spellbrew:essence_of_magic",
+    "S": "codex_spellbrew:dragon_scale_armor_trim_smithing_template"
+  },
+  "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "id": "codex_spellbrew:dragon_scale_armor_trim_smithing_template"
+  }
+}

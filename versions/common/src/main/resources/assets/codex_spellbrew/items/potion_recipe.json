@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "codex_spellbrew:item/potion_recipe",
+    "tints": [
+      {
+        "type": "codex_spellbrew:part",
+        "part": 0
+      },
+      {
+        "type": "codex_spellbrew:part",
+        "part": 1
+      }
+    ]
+  }
+}

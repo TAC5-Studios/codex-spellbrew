@@ -1,0 +1,7 @@
+{
+  "type": "codex_spellbrew:herb_patch",
+  "herb": "codex_spellbrew:ferrobloom",
+  "count": 3,
+  "spread": 4,
+  "drop": 6
+}

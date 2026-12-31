@@ -1,0 +1,43 @@
+# 1.21.11 renamed or moved these. Applied after the 1.21.9 renames, then compiled against 1.21.11.
+\bResourceLocation\b => Identifier
+net/minecraft/resources/ResourceLocation\b => net/minecraft/resources/Identifier
+\.location\(\) => .identifier()
+ResourceKey::location => ResourceKey::identifier
+\bnet\.minecraft\.Util\b => net.minecraft.util.Util
+net/minecraft/Util\b => net/minecraft/util/Util
+\bworld\.entity\.npc\.(AbstractVillager|Villager\w*)\b => world.entity.npc.villager.$1
+\bworld\.entity\.projectile\.(AbstractArrow|ThrownTrident)\b => world.entity.projectile.arrow.$1
+\bworld\.entity\.projectile\.ThrownSplashPotion\b => world.entity.projectile.throwableitemprojectile.ThrownSplashPotion
+\bworld\.entity\.animal\.Parrot\b => world.entity.animal.parrot.Parrot
+\bworld\.entity\.animal\.horse\.AbstractHorse\b => world.entity.animal.equine.AbstractHorse
+\bnet\.minecraft\.world\.level\.GameRules\b => net.minecraft.world.level.gamerules.GameRules
+getBoolean\(GameRules\.RULE_KEEPINVENTORY\) => get(GameRules.KEEP_INVENTORY)
+\.hasImpulse\b => .needsSync
+player\.hasPermissions\(2\) => player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)
+player\.hasPermissions\(3\) => player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN)
+src\.hasPermission\(level\) => src.permissions().hasPermission(new net.minecraft.server.permissions.Permission.HasCommandLevel(net.minecraft.server.permissions.PermissionLevel.byId(level)))
+# what a villager offers may depend on the world he is in
+\(magus, random\) -> => (here, magus, random) ->
+codex_spellbrew\$learnAll\(CallbackInfo ci\) => codex_spellbrew\$learnAll(net.minecraft.server.level.ServerLevel level, CallbackInfo ci)
+lesson\.getOffer\(magus,  => lesson.getOffer((net.minecraft.server.level.ServerLevel) magus.level(), magus, 
+# client
+\bclient\.model\.BookModel\b => client.model.object.book.BookModel
+\bclient\.model\.PlayerModel\b => client.model.player.PlayerModel
+^import net\.minecraft\.client\.renderer\.RenderType; => import net.minecraft.client.renderer.rendertype.*;
+\bRenderType(\.|::)(eyes|entity) => RenderTypes$1$2
+net/minecraft/client/renderer/RenderType\b => net/minecraft/client/renderer/rendertype/RenderType
+\bEnchantTableRenderer\.BOOK_LOCATION\b => EnchantTableRenderer.BOOK_TEXTURE
+protected void renderWidget\( => protected void renderContents(
+getTexture\(sheet\)\.getTextureView\(\)\) => getTexture(sheet).getTextureView(), Minecraft.getInstance().getTextureManager().getTexture(sheet).getSampler())
+BlockModelRotation\.X0_Y0 => BlockModelRotation.IDENTITY
+layers\.entity\(\) => layers.entityBlock()
+\b(camera|getMainCamera\(\))\.getPosition\(\) => $1.position()
+camera\.getEntity\(\) => camera.entity()
+Vector3f ahead = camera\.getLookVector\(\) => org.joml.Vector3fc ahead = camera.forwardVector()
+Vec3 eye, Vector3f ahead\) => Vec3 eye, org.joml.Vector3fc ahead)
+\bahead\.(x|y|z)\b => ahead.$1()
+PadModel5\.dress\(plain, block\), properties, layer\) => PadModel5.dress(plain, block), properties, item -> layer == null ? net.minecraft.client.renderer.Sheets.cutoutBlockSheet() : layer)
+void codex_spellbrew\$learn\(\); => void codex_spellbrew\$learn(net.minecraft.server.level.ServerLevel here);
+\.codex_spellbrew\$learn\(\) => .codex_spellbrew\$learn(level.getLevel())
+renderSlot\(@NotNull GuiGraphics graphics, @NotNull Slot slot\) => renderSlot(@NotNull GuiGraphics graphics, @NotNull Slot slot, int mouseX, int mouseY)
+super\.renderSlot\(graphics, slot\) => super.renderSlot(graphics, slot, 0, 0)

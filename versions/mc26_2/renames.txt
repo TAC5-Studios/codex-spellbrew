@@ -1,0 +1,29 @@
+# 26.2 renamed or moved these. Applied after the 26.1 renames, with the files in e26_2 in place of their older copies, then compiled against 26.2.
+\b(Items|Blocks)\.(WHITE|ORANGE|MAGENTA|LIGHT_BLUE|YELLOW|LIME|PINK|GRAY|LIGHT_GRAY|CYAN|PURPLE|BLUE|BROWN|GREEN|RED|BLACK)_(TERRACOTTA|CANDLE)\b => $1.DYED_$3.pick(net.minecraft.world.item.DyeColor.$2)
+\b(Items|Blocks)\.(WHITE|ORANGE|MAGENTA|LIGHT_BLUE|YELLOW|LIME|PINK|GRAY|LIGHT_GRAY|CYAN|PURPLE|BLUE|BROWN|GREEN|RED|BLACK)_(STAINED_GLASS_PANE|STAINED_GLASS|CARPET|BED|CONCRETE)\b => $1.$3.pick(net.minecraft.world.item.DyeColor.$2)
+\b(Items|Blocks)\.(COPPER_BLOCK|CUT_COPPER_SLAB|CUT_COPPER)\b => $1.$2.weathering().unaffected()
+\bEntityType\.([A-Z_]+)\b => net.minecraft.world.entity.EntityTypes.$1
+\bPlayerInteractEvent\.EntityInteractSpecific\b => PlayerInteractEvent.EntityInteract
+^import net\.minecraft\.world\.entity\.animal\.FlyingAnimal;$ =>
+ implements FlyingAnimal \{ => {
+^    public boolean isFlying\(\) \{ =>     protected boolean omnidirectionalAirMover() {\n        return true;\n    }\n\n    public boolean isFlying() {
+^    public boolean isBaby\(\) \{ =>     protected boolean canBeABaby() {
+\.markPosForPostprocessing\( => .markPosForPostProcessing(
+\.isInstantenous\(\) => .isInstantaneous()
+target\.knockback\((push \* 0\.5, .*)\); => target.knockback($1, attacker.damageSources().mobAttack(attacker), 0);
+# client
+\bnet\.minecraft\.client\.renderer\.MultiBufferSource\b => com.tac5studios.codexspellbrew.compat.Buffers
+\bMultiBufferSource\b => Buffers
+\b(game|Minecraft\.getInstance\(\))\.screen\b => $1.gui.screen()
+\b(game|Minecraft\.getInstance\(\))\.setScreen\( => $1.gui.setScreen(
+\bgame\.options\.hideGui\b => game.gui.hud.isHidden()
+\.getMainCamera\(\) => .mainCamera()
+\.getParticlesTarget\(\) => .particlesTarget()
+new ParticleRenderType\("SPELLBREW_GLOW"\) => new ParticleRenderType("SPELLBREW_GLOW", "SG")
+onRender\(RenderLevelStageEvent\.AfterLevel event\) => onRender(net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent event)
+^\s+pose\.mulPose\(event\.getModelViewMatrix\(\)\);$ =>
+SightLines\.draw\(lines -> => SightLines.draw(event.getSubmitNodeCollector(), lines ->
+EnchantTableRenderer\.BOOK_TEXTURE\.buffer\((.*?), buffers, (RenderTypes::entitySolid)\) => $1.get(EnchantTableRenderer.BOOK_TEXTURE).wrap(buffers.getBuffer(EnchantTableRenderer.BOOK_TEXTURE.renderType($2)))
+getParentModel\(\)\.renderToBuffer\((.*), OverlayTexture\.NO_OVERLAY\); => getParentModel().renderToBuffer($1, OverlayTexture.NO_OVERLAY, -1);
+\(DeltaTracker time, boolean moves, => (DeltaTracker time,
+new FlyingMoveControl\( => new FlyingMoveControl<>(

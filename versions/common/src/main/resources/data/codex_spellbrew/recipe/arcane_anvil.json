@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "arcane_anvil"
+    }
+  ],
+  "type": "codex_spellbrew:grimoire_crafting",
+  "pattern": [
+    "PEP",
+    "CAC",
+    "PCP"
+  ],
+  "key": {
+    "C": "minecraft:crying_obsidian",
+    "E": "codex_spellbrew:essence_of_magic",
+    "A": "minecraft:anvil",
+    "P": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "codex_spellbrew:arcane_anvil",
+    "count": 1
+  }
+}

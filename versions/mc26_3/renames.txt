@@ -1,0 +1,36 @@
+# 26.3 renamed or moved these. Applied after the 26.2 renames, with the files in e26_3 in place of their older copies, then compiled against 26.3.
+\bcom\.mojang\.blaze3d\.pipeline\.RenderPipeline\b => com.mojang.renderpearl.api.pipeline.RenderPipeline
+\bEnderManAngerEvent\b => EndermanAngerEvent
+# blocks no longer have codecs
+^    public static final MapCodec<\w+Block> CODEC = .*$ =>
+^    @Override protected @NotNull MapCodec<.*> codec\(\) \{ return CODEC; \}$ =>
+\bPushReaction\.BLOCK\b => PushReaction.IMMOVEABLE
+\bPushReaction\.DESTROY\b => PushReaction.POPPED
+# entities and players
+\.hurtMarked = true; => .syncVelocity = true;
+\bentity\.getEntity\(\)\.invulnerableTime = 0; => if (entity.getEntity() instanceof net.minecraft.world.entity.LivingEntity struck) struck.damageCooldownTime = 0;
+\.invulnerableTime\b => .damageCooldownTime
+\bplayer\.swing\(InteractionHand\.MAIN_HAND, true\) => player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getOrDefault(net.minecraft.core.component.DataComponents.ATTACK_ANIMATION, net.minecraft.world.item.component.SwingAnimation.DEFAULT), true)
+\bplayer\.drop\(([^;]+), false\); => player.drop($1, false, net.minecraft.util.Prediction.SERVER_ONLY);
+get\(\)\), 1, player\.inventoryMenu\.getCraftSlots\(\)\) => get()), false, 1, player.inventoryMenu.getCraftSlots())
+# loot and world generation
+\bLootItemCondition\[\] conditions\b => java.util.Optional<net.minecraft.core.Holder<LootItemCondition>> conditions
+\.getOptionalParameter\( => .getOptional(
+herb\.value\(\)\.placeWithBiomeCheck\(level, level\.getChunkSource\(\)\.getGenerator\(\), random, corner\) => new net.minecraft.world.level.levelgen.placement.FeaturePlacer(level, level.getChunkSource().getGenerator()).placeWithBiomeCheck(herb.value(), random, corner)
+generator\.getBiomeSource\(\)\.getNoiseBiome\((.*), noise\.sampler\(\)\) => generator.getBiomeSource().createUncachedResolver(noise).getNoiseBiome($1)
+# client; keys are SDL scancodes
+^import org\.lwjgl\.glfw\.GLFW;$ => import com.mojang.blaze3d.platform.InputConstants;
+\bGLFW\.GLFW_KEY_KP_ENTER\b => InputConstants.KEY_NUMPADENTER
+\bGLFW\.GLFW_KEY_ENTER\b => InputConstants.KEY_RETURN
+\bGLFW\.GLFW_KEY_ => InputConstants.KEY_
+\bInputConstants\.Type\.KEYSYM\b => InputConstants.Type.KEYBOARD
+\bevent\.scancode\(\) => event.keycode()
+\bpose\.mulPose\( => pose.rotate(
+\binfo\.tintIndex\(\), info\.shade\(\) => info.itemGlintRenderType(), info.itemGlintSpecialRenderType(), info.tintIndex(), info.shadeDirectionOverride()
+^        /\*\* Nothing here is made of lines\. \*/$ =>         @Override\n        public @NotNull VertexConsumer setUv3(float u, float v) {\n            return this;\n        }\n\n        /** Nothing here is made of lines. */
+# clouds, sorted or not, end up in one method
+method = "render", at = @At\("HEAD"\), cancellable = true => method = "render(Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V", at = @At("HEAD"), cancellable = true
+# marked for removal in 26.4
+\bTags\.(Blocks|Items)\.(ORES|BOOKSHELVES|END_STONES|STRIPPED_LOGS|STRIPPED_WOODS|STORAGE_BLOCKS)\b => com.tac5studios.codexspellbrew.compat.CommonTags.$1.$2
+\b(MAGUS|DIVINE_SHARD|JOB_SITE)\.getKey\(\) => $1.key()
+ && event\.hasAmmo\(\) =>

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "codex_spellbrew:feature",
+      "feature": "custom_potions"
+    }
+  ],
+  "type": "codex_spellbrew:arcane_brewing",
+  "ingredients": [
+    "codex_spellbrew:potion_magnetism",
+    "codex_spellbrew:gildweed",
+    "codex_spellbrew:gildweed",
+    "codex_spellbrew:gildweed",
+    "minecraft:gold_block",
+    "minecraft:gold_block",
+    "minecraft:emerald",
+    "minecraft:experience_bottle",
+    "codex_spellbrew:essence_of_magic"
+  ],
+  "result": {
+    "id": "codex_spellbrew:potion_plunder",
+    "count": 1
+  }
+}
